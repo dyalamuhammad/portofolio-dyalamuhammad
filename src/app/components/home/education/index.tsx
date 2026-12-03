@@ -1,70 +1,117 @@
 "use client";
+
 import { useEffect, useState } from "react";
+import { GraduationCap, BookOpen, Award } from "lucide-react";
+
+type EducationItem = {
+  date: string;
+  title: string;
+  subtitle: string;
+  location?: string;
+  gpa?: string;
+  thesis?: string;
+};
 
 const Education = () => {
-    const [educationData, setEducationData] = useState<any>(null);
-    
-        useEffect(() => {
-            const fetchData = async () => {
-                try {
-                    const res = await fetch('/api/page-data')
-                    if (!res.ok) throw new Error('Failed to fetch')
-                    const data = await res.json()
-                    setEducationData(data?.educationData)
-                } catch (error) {
-                    console.error('Error fetching services:', error)
-                }
-            }
-    
-            fetchData()
-        }, [])
-    
-    return (
-        <section>
-            <div className="container">
-                <div className="border-x border-primary/10">
-                    <div className="flex flex-col max-w-4xl mx-auto py-10 px-4 sm:px-7">
-                        <div className="flex flex-col xs:flex-row gap-5 items-center justify-between">
-                            <p className="text-sm tracking-[2px] text-primary uppercase font-medium">Education</p>
-                        </div>
+  const [educationData, setEducationData] = useState<EducationItem[]>([]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const res = await fetch("/api/page-data");
+        if (!res.ok) throw new Error("Failed to fetch");
+
+        const data = await res.json();
+        setEducationData(data?.educationData ?? []);
+      } catch (error) {
+        console.error("Error fetching education:", error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  return (
+    <section id="education" className="py-20 md:py-28">
+      <div className="container">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-12">
+            <p className="mb-3 text-sm font-medium uppercase tracking-[0.15em] text-secondary">
+              Education
+            </p>
+            <h2 className="text-3xl font-semibold leading-tight md:text-4xl">
+              Academic background.
+            </h2>
+          </div>
+
+          <div className="space-y-6">
+            {educationData.map((item, index) => (
+              <article
+                key={index}
+                className="rounded-2xl border border-border bg-white p-6 md:p-8"
+              >
+                <div className="flex flex-col gap-6 md:flex-row md:items-start">
+                  <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-muted text-primary">
+                    <GraduationCap size={28} />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div>
+                        <h3 className="text-xl font-semibold">{item.title}</h3>
+                        <p className="mt-2 text-sm font-medium text-secondary">
+                          {item.subtitle}
+                        </p>
+                        {item.location && (
+                          <p className="mt-1 text-sm text-secondary">
+                            {item.location}
+                          </p>
+                        )}
+                      </div>
+
+                      <span className="w-fit rounded-full bg-muted px-3 py-1.5 text-xs font-medium text-secondary">
+                        {item.date}
+                      </span>
                     </div>
 
-                    <div className="border-t border-primary/10">
-                        <div className="relative max-w-4xl mx-auto px-4 sm:px-0 py-10">
-                            <div className="hidden sm:flex absolute left-5 sm:left-[15.9rem] sm:translate-x-1/2 top-0 bottom-0 w-px bg-primary/10" />
-
-                            <div className="relative">
-                                {educationData?.map((item:any, index:any) => (
-                                    <div
-                                        key={index}
-                                        className={`relative flex flex-col sm:flex-row sm:items-start gap-4 ${index !== educationData.length - 1 ? "mb-8 sm:mb-16" : ""
-                                            }`}
-                                    >
-                                        <div className="relative pl-8 sm:pl-0 sm:w-64 sm:text-right sm:pr-16">
-                                            <p className="ml-2.5 sm:ml-0 text-base font-normal sm:mb-0 leading-relaxed">
-                                                {item.date}
-                                            </p>
-
-                                            {/* Bullet Point */}
-                                            <div className="absolute left-1.5 sm:left-auto sm:-right-3 top-0 z-10 p-1.5 border border-primary/10 rounded-full bg-white">
-                                                <div className="w-3 h-3 bg-primary rounded-full" />
-                                            </div>
-                                        </div>
-
-                                        <div className="flex flex-col gap-2 flex-1 sm:pl-16 ml-2 sm:ml-0">
-                                            <h5 className="font-semibold">{item.title}</h5>
-                                            <p className="text-primary">{item.subtitle}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
+                    <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                      {item.gpa && (
+                        <div className="rounded-xl border border-border p-4">
+                          <div className="mb-2 flex items-center gap-2 text-secondary">
+                            <Award size={16} />
+                            <span className="text-xs font-medium uppercase tracking-wider">
+                              GPA
+                            </span>
+                          </div>
+                          <p className="text-2xl font-semibold text-primary">
+                            {item.gpa}
+                          </p>
                         </div>
-                    </div>
+                      )}
 
+                      {item.thesis && (
+                        <div className="rounded-xl border border-border p-4 sm:col-span-2">
+                          <div className="mb-3 flex items-center gap-2 text-secondary">
+                            <BookOpen size={16} />
+                            <span className="text-xs font-medium uppercase tracking-wider">
+                              Final Thesis
+                            </span>
+                          </div>
+                          <p className="text-sm leading-relaxed text-primary">
+                            {item.thesis}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
-            </div>
-        </section>
-    )
-}
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
-export default Education
+export default Education;

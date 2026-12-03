@@ -1,19 +1,98 @@
-import Link from "next/link"
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight, ArrowUp, Mail } from "lucide-react";
+
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/dyalamuhammad",
+    icon: "/images/icon/github-icon.svg",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/dyalamuhammad",
+    icon: "/images/icon/linkedin-icon.svg",
+  },
+];
 
 const Footer = () => {
-    return (
-        <footer className="-translate-y-[1px] bg-white border-t border-primary/10">
-            <div className="container">
-                <div className="border-x border-primary/10">
-                    <div className="max-w-4xl mx-auto  gap-10 sm:gap-16 px-4 sm:px-7 py-4 md:py-7">
-                        <p>2026 © Redesigned By Dyala Muhammad Panahpertama</p>
-                        {/* <p>2026 © Designed by <Link href={"https://getnextjstemplates.com/"} target="_blank" className="hover:text-primary">Getnextjstemplates</Link> — All rights reserved </p>
-                        <p>Created with care · <Link href={"https://www.wrappixel.com/"} target="_blank" className="hover:text-primary">@wrappixel</Link> · 12k followers • Distributed by <Link href={"https://www.themewagon.com/"} target="_blank" className="hover:text-primary">ThemeWagon</Link></p> */}
-                    </div>
-                </div>
-            </div>
-        </footer>
-    )
-}
+  return (
+    <footer className="border-t border-border bg-muted/40">
+      <div className="container py-14 md:py-16">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-xl">
+              <p className="mb-3 text-sm font-medium uppercase tracking-[0.15em] text-secondary">
+                What's Next?
+              </p>
 
-export default Footer
+              <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+                Let's build something great together.
+              </h2>
+
+              <p className="mt-4 text-sm leading-relaxed text-secondary md:text-base">
+                Have a project in mind or an opportunity to discuss? Feel free
+                to reach out. I'd love to hear from you.
+              </p>
+
+              <Link
+                href="mailto:dyalamuhammad@gmail.com"
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition hover:bg-primary/85"
+              >
+                <Mail size={16} />
+                Get in Touch
+                <ArrowUpRight size={16} />
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-4 md:items-end">
+              <p className="text-sm font-semibold">
+                Dyala Muhammad Panahpertama
+              </p>
+
+              <div className="flex items-center gap-3">
+                {socialLinks.map((social) => (
+                  <Link
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="rounded-full border border-border bg-white p-3 transition hover:-translate-y-1 hover:bg-muted"
+                  >
+                    <Image src={social.icon} alt="" width={18} height={18} />
+                  </Link>
+                ))}
+
+                <Link
+                  href="mailto:dyalamuhammad@gmail.com"
+                  aria-label="Email"
+                  className="rounded-full border border-border bg-white p-3 transition hover:-translate-y-1 hover:bg-muted"
+                >
+                  <Mail size={18} />
+                </Link>
+              </div>
+
+              <Link
+                href="#home"
+                className="inline-flex items-center gap-2 text-sm text-secondary transition hover:text-primary"
+              >
+                Back to top
+                <ArrowUp size={15} />
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 text-xs text-secondary sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              © {new Date().getFullYear()} Dyala Muhammad. All rights reserved.
+            </p>
+            <p>Designed & developed with care.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

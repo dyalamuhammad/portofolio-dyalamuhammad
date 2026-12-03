@@ -1,45 +1,116 @@
-import { Badge } from "@/components/ui/badge";
+import Image from "next/image";
+
+const techStack = [
+  { name: "Laravel", icon: "/images/tech-stack/laravel.svg" },
+  { name: "React", icon: "/images/tech-stack/react.svg" },
+  { name: "Next.js", icon: "/images/tech-stack/nextjs.svg" },
+  { name: "TypeScript", icon: "/images/tech-stack/typescript.svg" },
+  { name: "JavaScript", icon: "/images/tech-stack/javascript.svg" },
+  { name: "Go", icon: "/images/tech-stack/go.svg" },
+  { name: "PostgreSQL", icon: "/images/tech-stack/postgresql.svg" },
+  { name: "MySQL", icon: "/images/tech-stack/mysql.svg" },
+  { name: "Tailwind CSS", icon: "/images/tech-stack/tailwind.svg" },
+  { name: "Git", icon: "/images/tech-stack/git.svg" },
+];
 
 const AboutMe = () => {
-    const servicesBadge = [
-    "Full Stack Web Development",
-    "Frontend Development",
-    "Backend Development",
-    "RESTful API Development",
-    "Responsive Web Design",
-    "Database Design & Optimization",
-    "Authentication & Authorization",
-    "CMS Development",
-    "Performance Optimization",
-    "System Maintenance & Deployment"
-    ];
-    return (
-        <section>
-            <div className="container">
-                <div className="border-x border-primary/10 bg-[url('/images/about-me/about-me-bg.svg')] bg-cover bg-center bg-no-repeat">
-                    <div className="flex flex-col gap-9 sm:gap-12 max-w-4xl mx-auto px-4 sm:px-7 py-11 md:py-20">
-                        <div className="flex flex-col gap-4">
-                            <p className="text-sm tracking-[2px] text-primary uppercase font-medium">About Me</p>
-                            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-[32px]">Hi, I’m Dyala — a Full Stack Web Developer based in Jakarta, focused on <span className="bg-[linear-gradient(90deg,_rgba(243,202,77,0.4)_0%,_rgba(243,202,77,0.05)_100%)]">building scalable and user-focused web applications</span> using modern technologies.</h2>
-                            <h5 className="text-secondary font-normal">Experienced in Laravel, Next.js, Express.js, and PostgreSQL, with a strong background in frontend performance, backend development, and collaborative product delivery.</h5>
-                        </div>
-                        <div className="flex flex-col gap-4">
-                            <p className="text-sm text-primary uppercase font-medium">Services</p>
-                            <div className="flex flex-wrap gap-2 sm:gap-3">
-                                {servicesBadge?.map((value, index) => {
-                                    return (
-                                        <Badge variant={"outline"} key={index} className="py-1.5 px-3 rounded-lg">
-                                            <p className="text-xs sm:text-sm font-medium text-primary">{value}</p>
-                                        </Badge>
-                                    )
-                                })}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    )
-}
+  return (
+    <section id="about" className="bg-muted/40 py-20 md:py-28">
+      <div className="container">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-12">
+            <p className="mb-3 text-sm font-medium uppercase tracking-[0.15em] text-secondary">
+              About Me
+            </p>
+            <h2 className="max-w-3xl text-3xl font-semibold leading-tight md:text-4xl">
+              Turning ideas into practical digital solutions.
+            </h2>
+          </div>
 
-export default AboutMe
+          <div className="grid gap-12 md:grid-cols-2 md:gap-16">
+            {/* Introduction */}
+            <div className="space-y-8">
+              <p className="text-base leading-relaxed text-secondary md:text-lg">
+                I'm Dyala, a Full Stack Developer with around 3 years of
+                experience building web applications, SaaS platforms, and
+                internal business systems. I enjoy working across the stack,
+                from designing user interfaces to developing reliable backend
+                systems and APIs.
+              </p>
+
+              {/* Developer Snapshot */}
+              <div>
+                <h3 className="mb-5 text-lg font-semibold">
+                  Developer Snapshot
+                </h3>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="rounded-xl border border-border bg-white p-4">
+                    <p className="text-2xl font-semibold text-primary">3+</p>
+                    <p className="mt-1 text-sm text-secondary">
+                      Years of Experience
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-border bg-white p-4">
+                    <p className="text-2xl font-semibold text-primary">
+                      Full Stack
+                    </p>
+                    <p className="mt-1 text-sm text-secondary">
+                      Development Focus
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-border bg-white p-4">
+                    <p className="text-2xl font-semibold text-primary">SaaS</p>
+                    <p className="mt-1 text-sm text-secondary">
+                      Application Experience
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border border-border bg-white p-4">
+                    <p className="text-2xl font-semibold text-primary">
+                      End-to-End
+                    </p>
+                    <p className="mt-1 text-sm text-secondary">
+                      Development Approach
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Tech Stack */}
+            <div>
+              <h3 className="mb-5 text-lg font-semibold">
+                Technologies I Work With
+              </h3>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {techStack.map((tech) => (
+                  <div
+                    key={tech.name}
+                    className="flex items-center gap-3 rounded-xl border border-border bg-white p-3 transition-all duration-200 hover:-translate-y-1 hover:shadow-sm"
+                  >
+                    <Image
+                      src={tech.icon}
+                      alt={tech.name}
+                      width={28}
+                      height={28}
+                      className="size-7 object-contain"
+                    />
+                    <span className="text-sm font-medium text-primary">
+                      {tech.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default AboutMe;
