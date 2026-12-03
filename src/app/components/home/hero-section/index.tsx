@@ -24,7 +24,7 @@ const HeroSection = () => {
   return (
     <section
       id="home"
-      className="container flex min-h-[85vh] items-center py-28"
+      className="container flex min-h-[90vh] items-center pt-72 pb-24 md:pt-44 md:pb-28"
     >
       <div className="mx-auto w-full max-w-4xl animate-fade-up">
         {/* Profile */}

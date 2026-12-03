@@ -18,7 +18,6 @@ const page = () => {
       <Experience />
       <Divider />
       <Education />
-      <Divider />
     </main>
   );
 };

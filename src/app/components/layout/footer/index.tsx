@@ -18,7 +18,7 @@ const socialLinks = [
 const Footer = () => {
   return (
     <footer className="border-t border-border bg-muted/40">
-      <div className="container py-14 md:py-16">
+      <div className="container py-20 md:py-24">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
             <div className="max-w-xl">
