@@ -73,7 +73,7 @@ const HeroSection = () => {
             href="/Dyala_Muhammad_Panahpertama_CV_P.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-all hover:bg-primary/85"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/85"
           >
             <ArrowDownToLine size={16} />
             Download CV
@@ -99,7 +99,13 @@ const HeroSection = () => {
               aria-label={social.label}
               className="rounded-full border border-border p-3 transition-all hover:-translate-y-1 hover:bg-muted"
             >
-              <Image src={social.img} alt="" width={18} height={18} />
+              <Image
+                src={social.img}
+                alt=""
+                width={18}
+                height={18}
+                className="dark:invert"
+              />
             </Link>
           ))}
         </div>

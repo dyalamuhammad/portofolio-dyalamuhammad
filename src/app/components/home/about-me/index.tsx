@@ -45,14 +45,14 @@ const AboutMe = () => {
                 </h3>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-xl border border-border bg-white p-4">
+                  <div className="rounded-xl border border-border bg-card p-4">
                     <p className="text-2xl font-semibold text-primary">3+</p>
                     <p className="mt-1 text-sm text-secondary">
                       Years of Experience
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-border bg-white p-4">
+                  <div className="rounded-xl border border-border bg-card p-4">
                     <p className="text-2xl font-semibold text-primary">
                       Full Stack
                     </p>
@@ -61,14 +61,14 @@ const AboutMe = () => {
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-border bg-white p-4">
+                  <div className="rounded-xl border border-border bg-card p-4">
                     <p className="text-2xl font-semibold text-primary">SaaS</p>
                     <p className="mt-1 text-sm text-secondary">
                       Application Experience
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-border bg-white p-4">
+                  <div className="rounded-xl border border-border bg-card p-4">
                     <p className="text-2xl font-semibold text-primary">
                       End-to-End
                     </p>
@@ -90,7 +90,7 @@ const AboutMe = () => {
                 {techStack.map((tech) => (
                   <div
                     key={tech.name}
-                    className="flex items-center gap-3 rounded-xl border border-border bg-white p-3 transition-all duration-200 hover:-translate-y-1 hover:shadow-sm"
+                    className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 transition-all duration-200 hover:-translate-y-1 hover:shadow-sm"
                   >
                     <Image
                       src={tech.icon}

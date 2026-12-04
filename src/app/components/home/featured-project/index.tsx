@@ -224,7 +224,7 @@ function ProjectGallery({
             type="button"
             aria-label="Previous screenshot"
             onClick={previous}
-            className="absolute left-4 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/90 text-primary shadow-sm transition hover:bg-white"
+            className="absolute left-4 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-primary shadow-sm transition hover:bg-card"
           >
             <ArrowLeft size={18} />
           </button>
@@ -233,7 +233,7 @@ function ProjectGallery({
             type="button"
             aria-label="Next screenshot"
             onClick={next}
-            className="absolute right-4 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/90 text-primary shadow-sm transition hover:bg-white"
+            className="absolute right-4 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-card/90 text-primary shadow-sm transition hover:bg-card"
           >
             <ArrowRight size={18} />
           </button>
@@ -254,7 +254,7 @@ function ProjectGallery({
           </div>
 
           {/* Expand Hint */}
-          <div className="pointer-events-none absolute right-4 top-4 rounded-full bg-black/40 px-3 py-1.5 text-xs text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+          <div className="pointer-events-none absolute right-4 top-4 rounded-full bg-black/40 px-3 py-1.5 text-xs text-primary-foreground opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
             Click to expand
           </div>
         </div>
@@ -296,10 +296,10 @@ function ProjectGallery({
             onClick={(event) => event.stopPropagation()}
           >
             {/* Header */}
-            <div className="flex items-center justify-between text-white">
+            <div className="flex items-center justify-between text-primary-foreground">
               <div>
                 <h3 className="font-semibold">{title}</h3>
-                <p className="text-sm text-white/60">
+                <p className="text-sm text-primary-foreground/60">
                   Screenshot {activeIndex + 1} of {images.length}
                 </p>
               </div>
@@ -451,7 +451,7 @@ const FeaturedProject = () => {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-white transition hover:bg-primary/85"
+                    className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition hover:bg-primary/85"
                   >
                     Live Demo <ArrowUpRight size={16} />
                   </a>

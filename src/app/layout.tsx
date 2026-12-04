@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import Header from "./components/layout/header";
 import Footer from "./components/layout/footer";
+import ThemeProvider from "./components/theme-provider";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -57,9 +58,11 @@ export default function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning>
       <body className={`${geist.variable} font-sans`}>
-        <Header />
-        <main className="pt-[16px]">{children}</main>
-        <Footer />
+        <ThemeProvider>
+          <Header />
+          <main className="pt-[16px]">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

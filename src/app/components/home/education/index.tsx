@@ -48,7 +48,7 @@ const Education = () => {
             {educationData.map((item, index) => (
               <article
                 key={index}
-                className="rounded-2xl border border-border bg-white p-6 md:p-8"
+                className="rounded-2xl border border-border bg-card p-6 md:p-8"
               >
                 <div className="flex flex-col gap-6 md:flex-row md:items-start">
                   <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-muted text-primary">

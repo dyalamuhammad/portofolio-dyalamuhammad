@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
+import { useTheme } from "next-themes";
 
 const navLinks = [
   { label: "About", href: "#about" },
@@ -15,6 +16,12 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,7 +59,7 @@ const Navbar = () => {
     <nav
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || menuOpen
-          ? "border-b border-border bg-white/95 shadow-sm backdrop-blur-lg"
+          ? "border-b border-border bg-background/95 shadow-sm backdrop-blur-lg"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -97,11 +104,23 @@ const Navbar = () => {
           {/* Contact Button */}
           <Link
             href="mailto:dyalamuhammad@gmail.com"
-            className="hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-primary/85 md:flex"
+            className="hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all duration-200 hover:bg-primary/85 md:flex"
           >
             Let's Talk
             <ArrowUpRight size={15} />
           </Link>
+
+          {/* Theme Toggle */}
+          {mounted && (
+            <button
+              type="button"
+              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              aria-label="Toggle theme"
+              className="flex size-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-all duration-300 hover:bg-muted hover:scale-105 active:scale-95"
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+          )}
 
           {/* Mobile Toggle */}
           <button
@@ -118,7 +137,7 @@ const Navbar = () => {
 
       {/* Mobile Navigation */}
       <div
-        className={`overflow-hidden border-t border-border bg-white transition-all duration-300 md:hidden pb-3 ${
+        className={`overflow-hidden border-t border-border bg-background transition-all duration-300 md:hidden py-3 ${
           menuOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -141,7 +160,7 @@ const Navbar = () => {
           <Link
             href="mailto:dyalamuhammad@gmail.com"
             onClick={closeMenu}
-            className="flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-white"
+            className="flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
           >
             Let's Talk
             <ArrowUpRight size={15} />

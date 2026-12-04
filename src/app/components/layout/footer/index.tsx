@@ -37,7 +37,7 @@ const Footer = () => {
 
               <Link
                 href="mailto:dyalamuhammad@gmail.com"
-                className="mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition hover:bg-primary/85"
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition hover:bg-primary/85"
               >
                 <Mail size={16} />
                 Get in Touch
@@ -58,16 +58,22 @@ const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.label}
-                    className="rounded-full border border-border bg-white p-3 transition hover:-translate-y-1 hover:bg-muted"
+                    className="rounded-full border border-border bg-card p-3 transition hover:-translate-y-1 hover:bg-muted"
                   >
-                    <Image src={social.icon} alt="" width={18} height={18} />
+                    <Image
+                      src={social.icon}
+                      alt=""
+                      width={18}
+                      height={18}
+                      className="dark:invert"
+                    />
                   </Link>
                 ))}
 
                 <Link
                   href="mailto:dyalamuhammad@gmail.com"
                   aria-label="Email"
-                  className="rounded-full border border-border bg-white p-3 transition hover:-translate-y-1 hover:bg-muted"
+                  className="rounded-full border border-border bg-card p-3 transition hover:-translate-y-1 hover:bg-muted"
                 >
                   <Mail size={18} />
                 </Link>

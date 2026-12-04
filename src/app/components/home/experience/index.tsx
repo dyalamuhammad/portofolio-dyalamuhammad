@@ -69,7 +69,7 @@ const Experience = () => {
                     key={`${item.company}-${index}`}
                     className="relative pl-14 md:pl-16"
                   >
-                    <div className="absolute left-0 top-5 z-10 flex size-12 items-center justify-center rounded-xl border border-border bg-white text-xs font-bold text-primary md:size-14">
+                    <div className="absolute left-0 top-5 z-10 flex size-12 items-center justify-center rounded-xl border border-border bg-card text-xs font-bold text-primary md:size-14">
                       {item.icon ? (
                         <Image
                           src={item.icon}
@@ -83,7 +83,7 @@ const Experience = () => {
                       )}
                     </div>
 
-                    <div className="rounded-2xl border border-border bg-white p-5 transition-shadow hover:shadow-sm md:p-7">
+                    <div className="rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-sm md:p-7">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                         <div>
                           <h3 className="text-lg font-semibold">{item.role}</h3>
