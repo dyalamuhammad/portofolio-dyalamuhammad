@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
+import { createPortal } from "react-dom";
 
 const projects = [
   {
@@ -254,7 +255,7 @@ function ProjectGallery({
           </div>
 
           {/* Expand Hint */}
-          <div className="pointer-events-none absolute right-4 top-4 rounded-full bg-black/40 px-3 py-1.5 text-xs text-primary-foreground opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+          <div className="pointer-events-none absolute right-4 top-4 rounded-full bg-foreground/40 px-3 py-1.5 text-xs text-primary-foreground opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
             Click to expand
           </div>
         </div>
@@ -285,93 +286,94 @@ function ProjectGallery({
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {lightboxOpen && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm md:p-8"
-          onClick={() => setLightboxOpen(false)}
-        >
+      {lightboxOpen &&
+        createPortal(
           <div
-            className="w-full max-w-6xl space-y-5"
-            onClick={(event) => event.stopPropagation()}
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 p-4 backdrop-blur-md md:p-8"
+            onClick={() => setLightboxOpen(false)}
           >
-            {/* Header */}
-            <div className="flex items-center justify-between text-primary-foreground">
-              <div>
-                <h3 className="font-semibold">{title}</h3>
-                <p className="text-sm text-primary-foreground/60">
-                  Screenshot {activeIndex + 1} of {images.length}
-                </p>
+            <div
+              className="w-full max-w-6xl space-y-5"
+              onClick={(event) => event.stopPropagation()}
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between text-white">
+                <div>
+                  <h3 className="font-semibold">{title}</h3>
+                  <p className="text-sm text-white/60">
+                    Screenshot {activeIndex + 1} of {images.length}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  aria-label="Close gallery"
+                  onClick={() => setLightboxOpen(false)}
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20"
+                >
+                  <X size={22} />
+                </button>
               </div>
 
-              <button
-                type="button"
-                aria-label="Close gallery"
-                onClick={() => setLightboxOpen(false)}
-                className="flex size-10 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20"
-              >
-                <X size={22} />
-              </button>
-            </div>
+              {/* Large Image */}
+              <div className="relative flex h-[65vh] items-center justify-center overflow-hidden rounded-xl bg-black/30 md:h-[75vh]">
+                <Image
+                  src={images[activeIndex]}
+                  alt={`${title} screenshot ${activeIndex + 1}`}
+                  fill
+                  unoptimized
+                  priority
+                  sizes="100vw"
+                  className="object-contain"
+                />
 
-            {/* Large Image */}
-            <div className="relative flex h-[65vh] items-center justify-center overflow-hidden rounded-xl bg-black/30 md:h-[75vh]">
-              <Image
-                src={images[activeIndex]}
-                alt={`${title} screenshot ${activeIndex + 1}`}
-                fill
-                unoptimized
-                priority
-                sizes="100vw"
-                className="object-contain"
-              />
-
-              <button
-                type="button"
-                aria-label="Previous screenshot"
-                onClick={previous}
-                className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow transition hover:bg-white md:left-5"
-              >
-                <ArrowLeft size={20} />
-              </button>
-
-              <button
-                type="button"
-                aria-label="Next screenshot"
-                onClick={next}
-                className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow transition hover:bg-white md:right-5"
-              >
-                <ArrowRight size={20} />
-              </button>
-            </div>
-
-            {/* Larger Thumbnails */}
-            <div className="flex justify-center gap-3 overflow-x-auto pb-2">
-              {images.map((image, index) => (
                 <button
-                  key={image}
                   type="button"
-                  onClick={() => setActiveIndex(index)}
-                  className={`relative aspect-video w-28 shrink-0 overflow-hidden rounded-lg border-2 transition md:w-36 ${
-                    activeIndex === index
-                      ? "border-white opacity-100"
-                      : "border-transparent opacity-50 hover:opacity-100"
-                  }`}
+                  aria-label="Previous screenshot"
+                  onClick={previous}
+                  className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow transition hover:bg-white md:left-5"
                 >
-                  <Image
-                    src={image}
-                    alt={`${title} thumbnail ${index + 1}`}
-                    fill
-                    unoptimized
-                    sizes="144px"
-                    className="object-cover"
-                  />
+                  <ArrowLeft size={20} />
                 </button>
-              ))}
+
+                <button
+                  type="button"
+                  aria-label="Next screenshot"
+                  onClick={next}
+                  className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow transition hover:bg-white md:right-5"
+                >
+                  <ArrowRight size={20} />
+                </button>
+              </div>
+
+              {/* Thumbnails */}
+              <div className="flex justify-center gap-3 overflow-x-auto pb-2">
+                {images.map((image, index) => (
+                  <button
+                    key={image}
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    className={`relative aspect-video w-28 shrink-0 overflow-hidden rounded-lg border-2 transition md:w-36 ${
+                      activeIndex === index
+                        ? "border-white opacity-100"
+                        : "border-transparent opacity-50 hover:opacity-100"
+                    }`}
+                  >
+                    <Image
+                      src={image}
+                      alt={`${title} thumbnail ${index + 1}`}
+                      fill
+                      unoptimized
+                      sizes="144px"
+                      className="object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
@@ -396,31 +398,7 @@ const FeaturedProject = () => {
           {projects.map((project, index) => (
             <article
               key={project.id}
-              onMouseMove={(event) => {
-                if (
-                  !window.matchMedia("(hover: hover) and (pointer: fine)")
-                    .matches
-                )
-                  return;
-
-                const rect = event.currentTarget.getBoundingClientRect();
-                const x = (event.clientX - rect.left) / rect.width - 0.5;
-                const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-                const rotateX = -y * 5;
-                const rotateY = x * 5;
-
-                event.currentTarget.style.transition =
-                  "transform 100ms ease-out";
-                event.currentTarget.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-              }}
-              onMouseLeave={(event) => {
-                event.currentTarget.style.transition =
-                  "transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1)";
-                event.currentTarget.style.transform =
-                  "perspective(1200px) rotateX(0deg) rotateY(0deg)";
-              }}
-              className="grid items-center gap-10 rounded-3xl lg:grid-cols-[1.35fr_0.85fr] lg:gap-16"
+              className="grid items-center gap-10 lg:grid-cols-[1.35fr_0.85fr] lg:gap-16"
             >
               <ProjectGallery images={project.images} title={project.title} />
 
