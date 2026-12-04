@@ -1,6 +1,9 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight, MapPin } from "lucide-react";
+
+import { useRef } from "react";
 
 const socialLinks = [
   {
@@ -20,11 +23,56 @@ const socialLinks = [
   },
 ];
 
+function MagneticButton({
+  children,
+  href,
+  primary = false,
+}: {
+  children: React.ReactNode;
+  href: string;
+  primary?: boolean;
+}) {
+  const buttonRef = useRef<HTMLAnchorElement>(null);
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches)
+      return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - rect.left - rect.width / 2;
+    const y = event.clientY - rect.top - rect.height / 2;
+
+    event.currentTarget.style.transform = `translate(${x * 0.12}px, ${y * 0.12}px)`;
+  };
+
+  const handleMouseLeave = () => {
+    if (buttonRef.current) {
+      buttonRef.current.style.transform = "translate(0, 0)";
+    }
+  };
+
+  return (
+    <Link
+      ref={buttonRef}
+      href={href}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-all duration-300 ${
+        primary
+          ? "bg-primary text-primary-foreground hover:bg-primary/85"
+          : "border border-border text-primary hover:bg-muted"
+      }`}
+    >
+      {children}
+    </Link>
+  );
+}
+
 const HeroSection = () => {
   return (
     <section
       id="home"
-      className="container flex min-h-[90vh] items-center py-24 md:py-28"
+      className="animated-grid container flex min-h-[90vh] items-center py-24 md:py-28"
     >
       <div className="mx-auto w-full max-w-4xl animate-fade-up">
         {/* Profile */}
@@ -69,23 +117,15 @@ const HeroSection = () => {
 
         {/* Actions */}
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link
-            href="/Dyala_Muhammad_Panahpertama_CV_P.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/85"
-          >
+          <MagneticButton href="/Dyala_Muhammad_Panahpertama_CV_P.pdf" primary>
             <ArrowDownToLine size={16} />
             Download CV
-          </Link>
+          </MagneticButton>
 
-          <Link
-            href="mailto:dyalamuhammad@gmail.com"
-            className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-medium text-primary transition-all hover:bg-muted"
-          >
+          <MagneticButton href="mailto:dyalamuhammad@gmail.com">
             Let's Connect
             <ArrowUpRight size={16} />
-          </Link>
+          </MagneticButton>
         </div>
 
         {/* Social Links */}

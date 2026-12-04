@@ -67,6 +67,14 @@
   --ring: #9ca3af;
 }
 
+:root {
+  --spotlight-color: rgba(28, 33, 43, 0.055);
+}
+
+.dark {
+  --spotlight-color: rgba(255, 255, 255, 0.055);
+}
+
 .dark {
   --background: #111318;
   --foreground: #f3f4f6;
@@ -257,4 +265,236 @@ body {
   display: none !important;
   width: 0 !important;
   height: 0 !important;
+}
+
+/* Animated background pattern */
+.animated-grid {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.animated-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(to right, #cbd0d9 1px, transparent 1px),
+    linear-gradient(to bottom, #cbd0d9 1px, transparent 1px);
+
+  background-size: 48px 48px;
+  opacity: 0.45;
+
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+  animation: grid-drift 30s linear infinite;
+}
+
+.dark .animated-grid::before {
+  background-image:
+    linear-gradient(to right, #414755 1px, transparent 1px),
+    linear-gradient(to bottom, #414755 1px, transparent 1px);
+  opacity: 0.3;
+}
+
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 48px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-grid::before {
+    animation: none;
+  }
+}
+
+@keyframes tech-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.tech-marquee {
+  animation: tech-marquee 35s linear infinite;
+}
+
+.tech-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-marquee {
+    animation: none;
+  }
+}
+
+/* Ambient Background */
+.ambient-background {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.ambient-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+      rgba(120, 130, 150, 0.12),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 75%,
+      rgba(150, 160, 180, 0.12),
+      transparent 45%
+    );
+  animation: ambient-float 12s ease-in-out infinite alternate;
+}
+
+.ambient-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--secondary) 0.7px, transparent 0.7px);
+  background-size: 24px 24px;
+  opacity: 0.08;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+@keyframes ambient-float {
+  from {
+    transform: translate3d(-1%, -1%, 0);
+  }
+  to {
+    transform: translate3d(1%, 1%, 0);
+  }
+}
+
+.dark .ambient-background::before {
+  background:
+    radial-gradient(
+      ellipse at 15% 20%,
+      rgba(100, 120, 160, 0.13),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 75%,
+      rgba(100, 110, 140, 0.12),
+      transparent 45%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-background::before {
+    animation: none;
+  }
+}
+
+/* Floating Gradient Orbs */
+.floating-orbs {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.floating-orbs::before,
+.floating-orbs::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(75px);
+  will-change: transform;
+}
+
+/* Light Mode */
+.floating-orbs::before {
+  width: 420px;
+  height: 420px;
+  top: 0;
+  left: -120px;
+  background: rgba(96, 165, 250, 0.28);
+  animation: float-orb-one 16s ease-in-out infinite alternate;
+}
+
+.floating-orbs::after {
+  width: 450px;
+  height: 450px;
+  right: -140px;
+  bottom: 0;
+  background: rgba(167, 139, 250, 0.25);
+  animation: float-orb-two 20s ease-in-out infinite alternate;
+}
+
+/* Dark Mode */
+.dark .floating-orbs::before {
+  background: rgba(59, 130, 246, 0.22);
+}
+
+.dark .floating-orbs::after {
+  background: rgba(139, 92, 246, 0.2);
+}
+
+/* Additional Cyan Glow */
+.floating-orbs {
+  background-image: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(34, 211, 238, 0.07),
+    transparent 65%
+  );
+}
+
+.dark .floating-orbs {
+  background-image: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(34, 211, 238, 0.09),
+    transparent 65%
+  );
+}
+
+@keyframes float-orb-one {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(100px, 80px) scale(1.2);
+  }
+  100% {
+    transform: translate(40px, 160px) scale(0.9);
+  }
+}
+
+@keyframes float-orb-two {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-100px, -60px) scale(1.15);
+  }
+  100% {
+    transform: translate(-40px, -140px) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-orbs::before,
+  .floating-orbs::after {
+    animation: none;
+  }
 }

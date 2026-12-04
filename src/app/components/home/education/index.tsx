@@ -32,7 +32,7 @@ const Education = () => {
   }, []);
 
   return (
-    <section id="education" className="py-20 md:py-28">
+    <section id="education" className="floating-orbs py-20 md:py-28">
       <div className="container">
         <div className="mx-auto max-w-6xl">
           <div className="mb-12">

@@ -378,7 +378,7 @@ function ProjectGallery({
 
 const FeaturedProject = () => {
   return (
-    <section id="projects" className="py-20 md:py-28">
+    <section id="projects" className="floating-orbs py-20 md:py-28">
       <div className="container">
         <div className="mb-16">
           <p className="mb-3 text-sm font-medium uppercase tracking-[0.15em] text-secondary">
@@ -396,7 +396,31 @@ const FeaturedProject = () => {
           {projects.map((project, index) => (
             <article
               key={project.id}
-              className="grid items-center gap-10 lg:grid-cols-[1.35fr_0.85fr] lg:gap-16"
+              onMouseMove={(event) => {
+                if (
+                  !window.matchMedia("(hover: hover) and (pointer: fine)")
+                    .matches
+                )
+                  return;
+
+                const rect = event.currentTarget.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - 0.5;
+                const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+                const rotateX = -y * 5;
+                const rotateY = x * 5;
+
+                event.currentTarget.style.transition =
+                  "transform 100ms ease-out";
+                event.currentTarget.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+              }}
+              onMouseLeave={(event) => {
+                event.currentTarget.style.transition =
+                  "transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1)";
+                event.currentTarget.style.transform =
+                  "perspective(1200px) rotateX(0deg) rotateY(0deg)";
+              }}
+              className="grid items-center gap-10 rounded-3xl lg:grid-cols-[1.35fr_0.85fr] lg:gap-16"
             >
               <ProjectGallery images={project.images} title={project.title} />
 

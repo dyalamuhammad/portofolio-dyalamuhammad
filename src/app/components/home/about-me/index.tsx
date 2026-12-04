@@ -15,7 +15,7 @@ const techStack = [
 
 const AboutMe = () => {
   return (
-    <section id="about" className="bg-muted/40 py-20 md:py-28">
+    <section id="about" className="floating-orbs bg-muted/40 py-20 md:py-28">
       <div className="container">
         <div className="mx-auto max-w-6xl">
           <div className="mb-12">

@@ -4,6 +4,8 @@ import "./globals.css";
 import Header from "./components/layout/header";
 import Footer from "./components/layout/footer";
 import ThemeProvider from "./components/theme-provider";
+import CursorSpotlight from "./components/ui/cursor-spotlight";
+import ScrollProgress from "./components/ui/scroll-progress";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -59,6 +61,8 @@ export default function RootLayout({
     <html lang="id" suppressHydrationWarning>
       <body className={`${geist.variable} font-sans`}>
         <ThemeProvider>
+          <CursorSpotlight />
+          <ScrollProgress />
           <Header />
           <main className="pt-[16px]">{children}</main>
           <Footer />
