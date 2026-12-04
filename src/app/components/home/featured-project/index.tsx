@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
 
 const projects = [
   {
@@ -111,6 +111,8 @@ function ProjectGallery({
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
   const touchStart = useRef<number | null>(null);
 
   const next = () => setActiveIndex((current) => (current + 1) % images.length);
@@ -118,122 +120,254 @@ function ProjectGallery({
   const previous = () =>
     setActiveIndex((current) => (current - 1 + images.length) % images.length);
 
+  // Auto slide
   useEffect(() => {
-    if (paused || images.length < 2) return;
+    if (paused || lightboxOpen || images.length < 2) return;
 
     const timer = window.setInterval(next, 4000);
     return () => window.clearInterval(timer);
-  }, [paused, images.length]);
+  }, [paused, lightboxOpen, images.length]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    if (!lightboxOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightboxOpen(false);
+      if (event.key === "ArrowRight") next();
+      if (event.key === "ArrowLeft") previous();
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [lightboxOpen, images.length]);
+
+  // Zoom follows cursor
+  const handleMouseMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+
+    setZoomPosition({
+      x: ((event.clientX - rect.left) / rect.width) * 100,
+      y: ((event.clientY - rect.top) / rect.height) * 100,
+    });
+  };
 
   return (
-    <div
-      className="space-y-4"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      onTouchStart={(event) => {
-        touchStart.current = event.touches[0].clientX;
-      }}
-      onTouchEnd={(event) => {
-        if (touchStart.current === null) return;
-        const difference = touchStart.current - event.changedTouches[0].clientX;
-        if (Math.abs(difference) > 50) {
-          difference > 0 ? next() : previous();
-          setPaused(true);
-        }
-        touchStart.current = null;
-      }}
-    >
-      <div className="group relative aspect-video overflow-hidden rounded-2xl border border-border bg-muted">
-        {images.map((image, index) => (
-          <div
-            key={image}
-            className={`absolute inset-0 transition-opacity duration-500 ${
-              index === activeIndex
-                ? "opacity-100"
-                : "pointer-events-none opacity-0"
-            }`}
+    <>
+      <div
+        className="space-y-4"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+        onTouchStart={(event) => {
+          touchStart.current = event.touches[0].clientX;
+        }}
+        onTouchEnd={(event) => {
+          if (touchStart.current === null) return;
+
+          const difference =
+            touchStart.current - event.changedTouches[0].clientX;
+
+          if (Math.abs(difference) > 50) {
+            difference > 0 ? next() : previous();
+            setPaused(true);
+          }
+
+          touchStart.current = null;
+        }}
+      >
+        {/* Main Carousel */}
+        <div className="group relative aspect-video overflow-hidden rounded-2xl border border-border bg-muted">
+          {images.map((image, index) => (
+            <div
+              key={image}
+              className={`absolute inset-0 overflow-hidden transition-opacity duration-500 ${
+                index === activeIndex
+                  ? "opacity-100"
+                  : "pointer-events-none opacity-0"
+              }`}
+            >
+              <div
+                className="absolute inset-0 cursor-zoom-in"
+                onClick={() => setLightboxOpen(true)}
+                onMouseMove={handleMouseMove}
+              >
+                <Image
+                  src={image}
+                  alt={`${title} screenshot ${index + 1}`}
+                  fill
+                  unoptimized
+                  priority={index === 0}
+                  sizes="(max-width: 768px) 100vw, 70vw"
+                  style={{
+                    transformOrigin: `${zoomPosition.x}% ${zoomPosition.y}%`,
+                  }}
+                  className="object-contain transition-transform duration-200 ease-out md:group-hover:scale-[1.8]"
+                />
+              </div>
+            </div>
+          ))}
+
+          {/* Navigation */}
+          <button
+            type="button"
+            aria-label="Previous screenshot"
+            onClick={previous}
+            className="absolute left-4 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/90 text-primary shadow-sm transition hover:bg-white"
           >
-            <Image
-              src={image}
-              alt={`${title} screenshot ${index + 1}`}
-              fill
-              priority={index === 0}
-              sizes="(max-width: 768px) 100vw, 70vw"
-              className="object-contain"
-            />
+            <ArrowLeft size={18} />
+          </button>
+
+          <button
+            type="button"
+            aria-label="Next screenshot"
+            onClick={next}
+            className="absolute right-4 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/90 text-primary shadow-sm transition hover:bg-white"
+          >
+            <ArrowRight size={18} />
+          </button>
+
+          {/* Dots */}
+          <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-black/40 px-3 py-2 backdrop-blur">
+            {images.map((image, index) => (
+              <button
+                key={image}
+                type="button"
+                aria-label={`Show screenshot ${index + 1}`}
+                onClick={() => setActiveIndex(index)}
+                className={`size-2 rounded-full transition-all ${
+                  activeIndex === index ? "w-5 bg-white" : "bg-white/50"
+                }`}
+              />
+            ))}
           </div>
-        ))}
 
-        <button
-          type="button"
-          aria-label="Previous screenshot"
-          onClick={() => {
-            previous();
-            setPaused(true);
-          }}
-          className="absolute left-4 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/90 text-primary shadow-sm transition hover:bg-white"
-        >
-          <ArrowLeft size={18} />
-        </button>
+          {/* Expand Hint */}
+          <div className="pointer-events-none absolute right-4 top-4 rounded-full bg-black/40 px-3 py-1.5 text-xs text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+            Click to expand
+          </div>
+        </div>
 
-        <button
-          type="button"
-          aria-label="Next screenshot"
-          onClick={() => {
-            next();
-            setPaused(true);
-          }}
-          className="absolute right-4 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/90 text-primary shadow-sm transition hover:bg-white"
-        >
-          <ArrowRight size={18} />
-        </button>
-
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-black/40 px-3 py-2 backdrop-blur">
+        {/* Thumbnails */}
+        <div className="flex gap-3 overflow-x-auto pb-1">
           {images.map((image, index) => (
             <button
               key={image}
               type="button"
-              aria-label={`Show screenshot ${index + 1}`}
-              onClick={() => {
-                setActiveIndex(index);
-                setPaused(true);
-              }}
-              className={`size-2 rounded-full transition-all ${
-                activeIndex === index ? "w-5 bg-white" : "bg-white/50"
+              onClick={() => setActiveIndex(index)}
+              className={`relative aspect-video w-24 shrink-0 overflow-hidden rounded-lg border-2 bg-muted transition ${
+                activeIndex === index
+                  ? "border-primary"
+                  : "border-transparent opacity-60 hover:opacity-100"
               }`}
-            />
+            >
+              <Image
+                src={image}
+                alt={`${title} thumbnail ${index + 1}`}
+                fill
+                unoptimized
+                sizes="96px"
+                className="object-cover"
+              />
+            </button>
           ))}
         </div>
       </div>
 
-      <div className="flex gap-3 overflow-x-auto pb-1">
-        {images.map((image, index) => (
-          <button
-            key={image}
-            type="button"
-            onClick={() => {
-              setActiveIndex(index);
-              setPaused(true);
-            }}
-            className={`relative aspect-video w-24 shrink-0 overflow-hidden rounded-lg border-2 bg-muted transition ${
-              activeIndex === index
-                ? "border-primary"
-                : "border-transparent opacity-60 hover:opacity-100"
-            }`}
+      {/* Lightbox Modal */}
+      {lightboxOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm md:p-8"
+          onClick={() => setLightboxOpen(false)}
+        >
+          <div
+            className="w-full max-w-6xl space-y-5"
+            onClick={(event) => event.stopPropagation()}
           >
-            <Image
-              src={image}
-              alt={`${title} thumbnail ${index + 1}`}
-              fill
-              sizes="96px"
-              className="object-cover"
-            />
-          </button>
-        ))}
-      </div>
-    </div>
+            {/* Header */}
+            <div className="flex items-center justify-between text-white">
+              <div>
+                <h3 className="font-semibold">{title}</h3>
+                <p className="text-sm text-white/60">
+                  Screenshot {activeIndex + 1} of {images.length}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                aria-label="Close gallery"
+                onClick={() => setLightboxOpen(false)}
+                className="flex size-10 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20"
+              >
+                <X size={22} />
+              </button>
+            </div>
+
+            {/* Large Image */}
+            <div className="relative flex h-[65vh] items-center justify-center overflow-hidden rounded-xl bg-black/30 md:h-[75vh]">
+              <Image
+                src={images[activeIndex]}
+                alt={`${title} screenshot ${activeIndex + 1}`}
+                fill
+                unoptimized
+                priority
+                sizes="100vw"
+                className="object-contain"
+              />
+
+              <button
+                type="button"
+                aria-label="Previous screenshot"
+                onClick={previous}
+                className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow transition hover:bg-white md:left-5"
+              >
+                <ArrowLeft size={20} />
+              </button>
+
+              <button
+                type="button"
+                aria-label="Next screenshot"
+                onClick={next}
+                className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow transition hover:bg-white md:right-5"
+              >
+                <ArrowRight size={20} />
+              </button>
+            </div>
+
+            {/* Larger Thumbnails */}
+            <div className="flex justify-center gap-3 overflow-x-auto pb-2">
+              {images.map((image, index) => (
+                <button
+                  key={image}
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  className={`relative aspect-video w-28 shrink-0 overflow-hidden rounded-lg border-2 transition md:w-36 ${
+                    activeIndex === index
+                      ? "border-white opacity-100"
+                      : "border-transparent opacity-50 hover:opacity-100"
+                  }`}
+                >
+                  <Image
+                    src={image}
+                    alt={`${title} thumbnail ${index + 1}`}
+                    fill
+                    unoptimized
+                    sizes="144px"
+                    className="object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

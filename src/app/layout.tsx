@@ -58,7 +58,7 @@ export default function RootLayout({
     <html lang="id" suppressHydrationWarning>
       <body className={`${geist.variable} font-sans`}>
         <Header />
-        {children}
+        <main className="pt-[16px]">{children}</main>
         <Footer />
       </body>
     </html>

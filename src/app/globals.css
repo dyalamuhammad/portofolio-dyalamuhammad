@@ -84,7 +84,7 @@ body {
 
 @layer utilities {
   .container {
-    @apply mx-auto my-0 w-full max-w-[70.9rem] px-5 py-0 sm:px-7;
+    @apply mx-auto w-full max-w-[70.9rem] px-5 py-0 sm:px-7;
   }
 }
 

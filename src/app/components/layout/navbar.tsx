@@ -50,7 +50,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`sticky inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || menuOpen
           ? "border-b border-border bg-white/95 shadow-sm backdrop-blur-lg"
           : "border-b border-transparent bg-transparent"
