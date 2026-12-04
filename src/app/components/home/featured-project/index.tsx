@@ -14,9 +14,11 @@ const projects = [
       "A real-time location sharing app inspired by Zenly and Find My. Users can connect with friends through invite codes and see their live locations on an interactive map.",
     images: [
       "/images/projects/circlo/login.png",
+      "/images/projects/circlo/splash.png",
       "/images/projects/circlo/friends-map.png",
       "/images/projects/circlo/friends-panel.png",
       "/images/projects/circlo/profile.png",
+      "/images/projects/circlo/notif.png",
     ],
     technologies: [
       "Next.js",
@@ -43,8 +45,9 @@ const projects = [
       "A location-based prayer schedule website that automatically detects the user's city and displays daily prayer times. Integrated with OpenStreetMap geolocation and background task infrastructure.",
     images: [
       "/images/projects/prayer-time/dashboard.png",
-      "/images/projects/prayer-time/schedule.png",
-      "/images/projects/prayer-time/location.png",
+      "/images/projects/prayer-time/mobile.png",
+      "/images/projects/prayer-time/qibla.png",
+      "/images/projects/prayer-time/notif.jpg",
     ],
     technologies: ["Next.js", "TypeScript", "Redis", "QStash", "OpenStreetMap"],
     features: [
@@ -64,7 +67,9 @@ const projects = [
     description:
       "A fast file-sharing platform that lets users upload files and instantly generate shareable links and QR codes. Includes password-protected sharing for additional privacy.",
     images: [
+      "/images/projects/kirim-satset/splash.png",
       "/images/projects/kirim-satset/upload.png",
+      "/images/projects/kirim-satset/dark-mode.png",
       "/images/projects/kirim-satset/qr-code.png",
       "/images/projects/kirim-satset/download.png",
     ],
@@ -86,9 +91,9 @@ const projects = [
     description:
       "A running activity tracker that helps users record distance, duration, and pace, then monitor their running history and progress through a responsive dashboard.",
     images: [
-      "/images/projects/run-track/dashboard.png",
-      "/images/projects/run-track/activity.png",
-      "/images/projects/run-track/history.png",
+      "/images/projects/run-track/logo.jpg",
+      "/images/projects/run-track/home.png",
+      "/images/projects/run-track/running.png",
     ],
     technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
     features: [
@@ -160,7 +165,7 @@ function ProjectGallery({
   return (
     <>
       <div
-        className="space-y-4"
+        className="w-full min-w-0 max-w-full space-y-4 overflow-hidden"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
@@ -183,7 +188,7 @@ function ProjectGallery({
         }}
       >
         {/* Main Carousel */}
-        <div className="group relative aspect-video overflow-hidden rounded-2xl border border-border bg-muted">
+        <div className="group relative aspect-video w-full min-w-0 overflow-hidden rounded-2xl border border-border bg-muted">
           {images.map((image, index) => (
             <div
               key={image}
@@ -255,7 +260,7 @@ function ProjectGallery({
         </div>
 
         {/* Thumbnails */}
-        <div className="flex gap-3 overflow-x-auto pb-1">
+        <div className="project-thumbnails flex w-full min-w-0 gap-3 overflow-x-auto pb-1">
           {images.map((image, index) => (
             <button
               key={image}
@@ -273,7 +278,7 @@ function ProjectGallery({
                 fill
                 unoptimized
                 sizes="96px"
-                className="object-cover"
+                className="object-contain"
               />
             </button>
           ))}
