@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { GraduationCap, BookOpen, Award } from "lucide-react";
+import Image from "next/image";
 
 type EducationItem = {
   date: string;
@@ -51,8 +52,14 @@ const Education = () => {
                 className="rounded-2xl border border-border bg-card p-6 md:p-8"
               >
                 <div className="flex flex-col gap-6 md:flex-row md:items-start">
-                  <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-muted text-primary">
-                    <GraduationCap size={28} />
+                  <div className="flex size-14 shrink-0 items-center justify-center rounded-xl border border-border bg-card p-2">
+                    <Image
+                      src="/images/education/upnvj.png"
+                      alt="Logo UPN Veteran Jakarta"
+                      width={48}
+                      height={48}
+                      className="size-full object-contain"
+                    />
                   </div>
 
                   <div className="min-w-0 flex-1">
