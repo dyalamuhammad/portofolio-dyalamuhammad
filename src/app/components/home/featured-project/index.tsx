@@ -331,7 +331,7 @@ function ProjectGallery({
                   type="button"
                   aria-label="Previous screenshot"
                   onClick={previous}
-                  className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow transition hover:bg-white md:left-5"
+                  className="absolute left-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-primary shadow transition hover:bg-card md:left-5"
                 >
                   <ArrowLeft size={20} />
                 </button>
