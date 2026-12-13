@@ -1,8 +1,8 @@
-import AboutMe from "./components/home/about-me";
-import Education from "./components/home/education";
-import Experience from "./components/home/experience";
-import FeaturedProject from "./components/home/featured-project";
-import HeroSection from "./components/home/hero-section";
+import AboutMe from "../components/home/about-me";
+import Education from "../components/home/education";
+import Experience from "../components/home/experience";
+import FeaturedProject from "../components/home/featured-project";
+import HeroSection from "../components/home/hero-section";
 import { getProfile, getProjects, getTechStack } from "@/lib/portfolio";
 
 export const revalidate = 60;
