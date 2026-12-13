@@ -196,7 +196,7 @@ const Navbar = () => {
               className={`text-2xl font-bold tracking-tight text-center transition-colors duration-200 ${
                 activeSection === link.href.slice(1)
                   ? "text-primary"
-                  : "text-foreground/80 hover:text-primary"
+                  : "text-white/80 hover:text-white"
               }`}
             >
               {link.label}
