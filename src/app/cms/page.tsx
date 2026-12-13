@@ -1,3 +1,15 @@
+import Link from "next/link";
+
 export default function CmsHome() {
-  return <p>Login berhasil. Menu CMS menyusul.</p>;
+  return (
+    <div className="grid gap-4 sm:grid-cols-2">
+      <Link
+        href="/cms/profile"
+        className="rounded-2xl border border-border bg-card p-5 hover:bg-muted"
+      >
+        <h2 className="font-semibold">Profile</h2>
+        <p className="mt-1 text-sm text-secondary">Hero & About Me</p>
+      </Link>
+    </div>
+  );
 }
