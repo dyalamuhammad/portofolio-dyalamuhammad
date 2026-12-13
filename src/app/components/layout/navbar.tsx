@@ -167,14 +167,14 @@ const Navbar = () => {
       >
         {/* Backdrop Blur (Klik di area gelap untuk menutup) */}
         <div
-          className="absolute inset-0 bg-black/70 backdrop-blur-[120px]"
+          className="absolute inset-0 bg-black/90 backdrop-blur-[120px]"
           onClick={closeMenu}
         />
 
         {/* Close Button (X) di tengah atas */}
         <button
           onClick={closeMenu}
-          className={`absolute top-32 inset-x-0 flex justify-center z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hover:rotate-90 duration-300 mx-auto w-fit ${menuOpen ? "scale-100 opacity-100 translate-y-0" : "scale-95 opacity-0 translate-y-4"}`}
+          className={`absolute top-8 inset-x-0 flex justify-center z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hover:rotate-90 duration-300 mx-auto w-fit ${menuOpen ? "scale-100 opacity-100 translate-y-0" : "scale-95 opacity-0 translate-y-4"}`}
           aria-label="Close menu"
         >
           <X size={24} />
@@ -195,8 +195,8 @@ const Navbar = () => {
               onClick={closeMenu}
               className={`text-2xl font-bold tracking-tight text-center transition-colors duration-200 ${
                 activeSection === link.href.slice(1)
-                  ? "text-primary"
-                  : "text-white/80 hover:text-white"
+                  ? "text-white"
+                  : "text-white/30 hover:text-white"
               }`}
             >
               {link.label}

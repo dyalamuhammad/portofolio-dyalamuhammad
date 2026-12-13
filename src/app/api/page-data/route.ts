@@ -96,23 +96,9 @@ const educationData = [
   },
 ];
 
-const projectOverview = {
-  caseStudies: [
-    { name: "Wellnest", url: "#" },
-    { name: "ScoutHire", url: "#" },
-  ],
-  sideProjects: [
-    { name: "Formless", url: "#" },
-    { name: "Gridsnap", comingSoon: true },
-    { name: "OrbitPay Mobile App", comingSoon: true },
-    { name: "Siteflow Page Builder", comingSoon: true },
-  ],
-};
-
 export const GET = async () => {
   return NextResponse.json({
     experienceData,
     educationData,
-    projectOverview,
   });
 };

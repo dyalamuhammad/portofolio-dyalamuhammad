@@ -299,7 +299,7 @@ function ProjectGallery({
               {/* Header */}
               <div className="flex items-center justify-between text-white">
                 <div>
-                  <h3 className="font-semibold">{title}</h3>
+                  <h3 className="font-semibold text-white">{title}</h3>
                   <p className="text-sm text-white/60">
                     Screenshot {activeIndex + 1} of {images.length}
                   </p>
