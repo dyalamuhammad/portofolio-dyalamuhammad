@@ -157,38 +157,62 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Navigation Dropdown */}
+      {/* Mobile Navigation Centered Modal */}
       <div
-        className={`overflow-hidden border-t border-border bg-background/95 backdrop-blur-md transition-all duration-300 md:hidden ${
-          menuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+        className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center p-6 md:hidden h-[100dvh] transition-all duration-300 ${
+          menuOpen
+            ? "opacity-100 visible"
+            : "opacity-0 invisible pointer-events-none"
         }`}
       >
-        {/* Padding dipindah ke dalam agar animasi max-h-0 berjalan mulus tanpa gangguan */}
-        <div className="container mx-auto px-4 py-4 flex flex-col gap-2">
+        {/* Backdrop Blur (Klik di area gelap untuk menutup) */}
+        <div
+          className="absolute inset-0 bg-black/70 backdrop-blur-[120px]"
+          onClick={closeMenu}
+        />
+
+        {/* Close Button (X) di tengah atas */}
+        <button
+          onClick={closeMenu}
+          className={`absolute top-32 inset-x-0 flex justify-center z-10 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-all hover:rotate-90 duration-300 mx-auto w-fit ${menuOpen ? "scale-100 opacity-100 translate-y-0" : "scale-95 opacity-0 translate-y-4"}`}
+          aria-label="Close menu"
+        >
+          <X size={24} />
+        </button>
+
+        {/* Menu Content (Langsung teks, center, diperbesar, tanpa background card) */}
+        <div
+          className={`relative flex flex-col items-center gap-6 w-full max-w-md transition-all duration-300 ${
+            menuOpen
+              ? "scale-100 opacity-100 translate-y-0"
+              : "scale-95 opacity-0 translate-y-4"
+          }`}
+        >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={closeMenu}
-              className={`block rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
+              className={`text-2xl font-bold tracking-tight text-center transition-colors duration-200 ${
                 activeSection === link.href.slice(1)
-                  ? "bg-muted text-primary"
-                  : "text-muted-foreground hover:bg-muted hover:text-primary"
+                  ? "text-primary"
+                  : "text-foreground/80 hover:text-primary"
               }`}
             >
               {link.label}
             </Link>
           ))}
 
-          <div className="my-2 h-px bg-border/50" />
+          {/* Divider estetik untuk tengah */}
+          <div className="w-16 h-1 bg-primary/50 rounded-full my-2" />
 
           <Link
             href="mailto:dyalamuhammad@gmail.com"
             onClick={closeMenu}
-            className="flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-lg font-bold text-primary-foreground transition-all hover:bg-primary/90 hover:scale-105 active:scale-95"
           >
             Let's Talk
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={20} />
           </Link>
         </div>
       </div>
