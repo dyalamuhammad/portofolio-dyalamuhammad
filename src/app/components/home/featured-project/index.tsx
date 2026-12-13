@@ -255,7 +255,7 @@ function ProjectGallery({
           </div>
 
           {/* Expand Hint */}
-          <div className="pointer-events-none absolute right-4 top-4 rounded-full bg-foreground/40 px-3 py-1.5 text-xs text-primary-foreground opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+          <div className="pointer-events-none absolute right-4 top-4 rounded-full bg-foreground/40 px-3 py-1.5 text-xs text-primary-foreground backdrop-blur transition-opacity">
             Click to expand
           </div>
         </div>
@@ -340,7 +340,7 @@ function ProjectGallery({
                   type="button"
                   aria-label="Next screenshot"
                   onClick={next}
-                  className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-primary shadow transition hover:bg-white md:right-5"
+                  className="absolute right-3 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-card/90 text-primary shadow transition hover:bg-card md:right-5"
                 >
                   <ArrowRight size={20} />
                 </button>
