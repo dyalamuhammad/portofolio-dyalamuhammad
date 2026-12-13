@@ -289,7 +289,7 @@ body {
   opacity: 0.45;
 
   mask-image: linear-gradient(to bottom, black, transparent 90%);
-  animation: grid-drift 30s linear infinite;
+  animation: grid-drift 3s linear infinite;
 }
 
 .dark .animated-grid::before {
@@ -430,7 +430,7 @@ body {
   top: 0;
   left: -120px;
   background: rgba(96, 165, 250, 0.28);
-  animation: float-orb-one 16s ease-in-out infinite alternate;
+  animation: float-orb-one 4s ease-in-out infinite alternate;
 }
 
 .floating-orbs::after {
@@ -439,7 +439,7 @@ body {
   right: -140px;
   bottom: 0;
   background: rgba(167, 139, 250, 0.25);
-  animation: float-orb-two 20s ease-in-out infinite alternate;
+  animation: float-orb-two 4s ease-in-out infinite alternate;
 }
 
 /* Dark Mode */

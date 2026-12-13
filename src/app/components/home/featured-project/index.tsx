@@ -189,7 +189,7 @@ function ProjectGallery({
         }}
       >
         {/* Main Carousel */}
-        <div className="group relative aspect-video w-full min-w-0 overflow-hidden rounded-2xl border border-border bg-muted">
+        <div className="group relative aspect-video w-full min-w-0 overflow-hidden rounded-2xl">
           {images.map((image, index) => (
             <div
               key={image}
@@ -240,7 +240,7 @@ function ProjectGallery({
           </button>
 
           {/* Dots */}
-          <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2 rounded-full bg-black/40 px-3 py-2 backdrop-blur">
+          <div className="absolute bottom-4 left-1/2 hidden md:flex -translate-x-1/2 gap-2 rounded-full bg-black/40 px-3 py-2 backdrop-blur">
             {images.map((image, index) => (
               <button
                 key={image}
@@ -394,26 +394,50 @@ const FeaturedProject = () => {
           </p>
         </div>
 
-        <div className="space-y-24 md:space-y-32">
+        <div className="space-y-10">
           {projects.map((project, index) => (
             <article
               key={project.id}
-              className="grid items-center gap-10 lg:grid-cols-[1.35fr_0.85fr] lg:gap-16"
+              className={`
+        grid items-center gap-8
+        rounded-3xl border border-border/70
+        bg-white/50 p-5
+        shadow-sm backdrop-blur-xl
+        dark:bg-white/[0.035]
+        dark:shadow-none
+        sm:p-7
+        lg:grid-cols-[1.35fr_0.85fr]
+        lg:gap-16
+        lg:border-0 lg:border-t
+        lg:border-border/70
+        lg:bg-transparent
+        lg:shadow-none lg:backdrop-blur-none
+        ${index !== 0 ? "lg:pt-8 md:lg:pt-10" : ""}
+        ${index !== projects.length - 1 ? "lg:pb-8 md:lg:pb-10" : ""}
+      `}
             >
               <ProjectGallery images={project.images} title={project.title} />
 
               <div className="space-y-6">
                 <div>
-                  <p className="mb-3 text-xs font-medium uppercase tracking-[0.15em] text-secondary">
-                    {String(index + 1).padStart(2, "0")} / 04 ·{" "}
-                    {project.category}
-                  </p>
+                  <div className="mb-3 flex items-center gap-3">
+                    <span className="text-xs font-semibold tracking-wider text-primary">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="h-px w-6 bg-border" />
+                    <p className="text-xs font-medium uppercase tracking-[0.15em] text-secondary">
+                      {project.category}
+                    </p>
+                  </div>
+
                   <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">
                     {project.title}
                   </h3>
+
                   <p className="mt-1 text-sm font-medium text-secondary">
                     {project.subtitle}
                   </p>
+
                   <p className="mt-4 text-sm leading-relaxed text-secondary md:text-base">
                     {project.description}
                   </p>
