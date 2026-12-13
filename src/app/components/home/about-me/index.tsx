@@ -1,19 +1,8 @@
 import Image from "next/image";
+import type { Profile, TechItem } from "@/lib/portfolio";
+import { mediaUrl } from "@/lib/media";
 
-const techStack = [
-  { name: "Laravel", icon: "/images/tech-stack/laravel.svg" },
-  { name: "React", icon: "/images/tech-stack/react.svg" },
-  { name: "Next.js", icon: "/images/tech-stack/nextjs.svg" },
-  { name: "TypeScript", icon: "/images/tech-stack/typescript.svg" },
-  { name: "JavaScript", icon: "/images/tech-stack/javascript.svg" },
-  { name: "Go", icon: "/images/tech-stack/go.svg" },
-  { name: "PostgreSQL", icon: "/images/tech-stack/postgresql.svg" },
-  { name: "MySQL", icon: "/images/tech-stack/mysql.svg" },
-  { name: "Tailwind CSS", icon: "/images/tech-stack/tailwind.svg" },
-  { name: "Git", icon: "/images/tech-stack/git.svg" },
-];
-
-const AboutMe = () => {
+const AboutMe = ({ profile, tech }: { profile: Profile; tech: TechItem[] }) => {
   return (
     <section id="about" className="floating-orbs bg-muted/40 py-20 md:py-28">
       <div className="container">
@@ -23,7 +12,7 @@ const AboutMe = () => {
               About Me
             </p>
             <h2 className="max-w-3xl text-3xl font-semibold leading-tight md:text-4xl">
-              Turning ideas into practical digital solutions.
+              {profile.about_title}
             </h2>
           </div>
 
@@ -31,11 +20,7 @@ const AboutMe = () => {
             {/* Introduction */}
             <div className="space-y-8">
               <p className="text-base leading-relaxed text-secondary md:text-lg">
-                I'm Dyala, a Full Stack Developer with around 3 years of
-                experience building web applications, SaaS platforms, and
-                internal business systems. I enjoy working across the stack,
-                from designing user interfaces to developing reliable backend
-                systems and APIs.
+                {profile.about_text}
               </p>
 
               {/* Developer Snapshot */}
@@ -45,37 +30,17 @@ const AboutMe = () => {
                 </h3>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="rounded-xl border border-border bg-card p-4">
-                    <p className="text-2xl font-semibold text-primary">3+</p>
-                    <p className="mt-1 text-sm text-secondary">
-                      Years of Experience
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl border border-border bg-card p-4">
-                    <p className="text-2xl font-semibold text-primary">
-                      Full Stack
-                    </p>
-                    <p className="mt-1 text-sm text-secondary">
-                      Development Focus
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl border border-border bg-card p-4">
-                    <p className="text-2xl font-semibold text-primary">SaaS</p>
-                    <p className="mt-1 text-sm text-secondary">
-                      Application Experience
-                    </p>
-                  </div>
-
-                  <div className="rounded-xl border border-border bg-card p-4">
-                    <p className="text-2xl font-semibold text-primary">
-                      End-to-End
-                    </p>
-                    <p className="mt-1 text-sm text-secondary">
-                      Development Approach
-                    </p>
-                  </div>
+                  {profile.snapshots.map((s) => (
+                    <div
+                      key={s.label}
+                      className="rounded-xl border border-border bg-card p-4"
+                    >
+                      <p className="text-2xl font-semibold text-primary">
+                        {s.value}
+                      </p>
+                      <p className="mt-1 text-sm text-secondary">{s.label}</p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -87,20 +52,20 @@ const AboutMe = () => {
               </h3>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {techStack.map((tech) => (
+                {tech.map((t) => (
                   <div
-                    key={tech.name}
+                    key={t.name}
                     className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 transition-all duration-200 hover:-translate-y-1 hover:shadow-sm"
                   >
                     <Image
-                      src={tech.icon}
-                      alt={tech.name}
+                      src={mediaUrl(t.icon_path)}
+                      alt={t.name}
                       width={28}
                       height={28}
                       className="size-7 object-contain"
                     />
                     <span className="text-sm font-medium text-primary">
-                      {tech.name}
+                      {t.name}
                     </span>
                   </div>
                 ))}

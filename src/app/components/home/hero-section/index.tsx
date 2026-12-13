@@ -2,26 +2,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight, MapPin } from "lucide-react";
+import type { Profile } from "@/lib/portfolio";
+import { mediaUrl } from "@/lib/media";
 
 import { useRef } from "react";
-
-const socialLinks = [
-  {
-    img: "/images/icon/github-icon.svg",
-    href: "https://github.com/dyalamuhammad",
-    label: "GitHub",
-  },
-  {
-    img: "/images/icon/linkedin-icon.svg",
-    href: "https://www.linkedin.com/in/dyalamuhammad",
-    label: "LinkedIn",
-  },
-  {
-    img: "/images/icon/gmail-icon.svg",
-    href: "mailto:dyalamuhammad@gmail.com",
-    label: "Email",
-  },
-];
 
 function MagneticButton({
   children,
@@ -68,7 +52,24 @@ function MagneticButton({
   );
 }
 
-const HeroSection = () => {
+const HeroSection = ({ profile }: { profile: Profile }) => {
+  const socialLinks = [
+    {
+      img: "/images/icon/github-icon.svg",
+      href: profile.github_url,
+      label: "GitHub",
+    },
+    {
+      img: "/images/icon/linkedin-icon.svg",
+      href: profile.linkedin_url,
+      label: "LinkedIn",
+    },
+    {
+      img: "/images/icon/gmail-icon.svg",
+      href: `mailto:${profile.email}`,
+      label: "Email",
+    },
+  ];
   return (
     <section
       id="home"
@@ -78,8 +79,8 @@ const HeroSection = () => {
         {/* Profile */}
         <div className="mb-8 flex items-center gap-4">
           <Image
-            src="/images/hero-sec/user.jpeg"
-            alt="Dyala Muhammad Panahpertama"
+            src={mediaUrl(profile.avatar_path)}
+            alt={profile.full_name}
             width={76}
             height={76}
             priority
@@ -87,13 +88,11 @@ const HeroSection = () => {
           />
 
           <div className="space-y-1">
-            <h2 className="text-lg font-semibold">
-              Dyala Muhammad Panahpertama
-            </h2>
+            <h2 className="text-lg font-semibold">{profile.full_name}</h2>
 
             <div className="flex items-center gap-2 text-sm text-secondary">
               <MapPin size={14} />
-              Jakarta, Indonesia
+              {profile.location}
             </div>
           </div>
         </div>
@@ -101,28 +100,26 @@ const HeroSection = () => {
         {/* Introduction */}
         <div className="max-w-3xl space-y-5">
           <p className="text-sm font-medium uppercase tracking-[0.15em] text-secondary">
-            Full Stack Web Developer
+            {profile.role_label}
           </p>
 
           <h1 className="text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
-            Building digital experiences through code.
+            {profile.headline}
           </h1>
 
           <p className="max-w-2xl text-base leading-relaxed text-secondary md:text-lg">
-            Full Stack Developer with 3 years of experience building scalable
-            web applications, SaaS platforms, and internal systems. Passionate
-            about creating practical solutions through technology.
+            {profile.intro}
           </p>
         </div>
 
         {/* Actions */}
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <MagneticButton href="/Dyala_Muhammad_Panahpertama_CV_P.pdf" primary>
+          <MagneticButton href={`mediaUrl(profile.cv_url)`} primary>
             <ArrowDownToLine size={16} />
             Download CV
           </MagneticButton>
 
-          <MagneticButton href="mailto:dyalamuhammad@gmail.com">
+          <MagneticButton href={`mailto:${profile.email}`}>
             Let's Connect
             <ArrowUpRight size={16} />
           </MagneticButton>

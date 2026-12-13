@@ -4,109 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
 import { createPortal } from "react-dom";
-
-const projects = [
-  {
-    id: 1,
-    title: "Circlo",
-    subtitle: "Real-Time Location Sharing",
-    category: "Web Application",
-    description:
-      "A real-time location sharing app inspired by Zenly and Find My. Users can connect with friends through invite codes and see their live locations on an interactive map.",
-    images: [
-      "/images/projects/circlo/login.png",
-      "/images/projects/circlo/splash.png",
-      "/images/projects/circlo/friends-map.png",
-      "/images/projects/circlo/friends-panel.png",
-      "/images/projects/circlo/profile.png",
-      "/images/projects/circlo/notif.png",
-    ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Supabase",
-      "MapLibre",
-      "Tailwind CSS",
-    ],
-    features: [
-      "Real-time location sharing",
-      "Friends system with invite codes",
-      "Interactive map and last-seen status",
-      "Supabase Row Level Security",
-    ],
-    liveUrl: "https://circlo-rouge.vercel.app/",
-    githubUrl: "https://github.com/dyalamuhammad/circlo.git",
-  },
-  {
-    id: 2,
-    title: "Prayer Time",
-    subtitle: "Location-Based Prayer Schedule",
-    category: "Web Application",
-    description:
-      "A location-based prayer schedule website that automatically detects the user's city and displays daily prayer times. Integrated with OpenStreetMap geolocation and background task infrastructure.",
-    images: [
-      "/images/projects/prayer-time/dashboard.png",
-      "/images/projects/prayer-time/mobile.png",
-      "/images/projects/prayer-time/qibla.png",
-      "/images/projects/prayer-time/notif.jpg",
-    ],
-    technologies: ["Next.js", "TypeScript", "Redis", "QStash", "OpenStreetMap"],
-    features: [
-      "Automatic location detection",
-      "Daily prayer schedules",
-      "Reverse geocoding integration",
-      "Scheduled background tasks",
-    ],
-    liveUrl: "https://jadwal-shalat-app.vercel.app/",
-    githubUrl: "https://github.com/dyalamuhammad/jadwal-shalat-app.git",
-  },
-  {
-    id: 3,
-    title: "Kirim Satset",
-    subtitle: "Fast File Sharing Platform",
-    category: "Web Application",
-    description:
-      "A fast file-sharing platform that lets users upload files and instantly generate shareable links and QR codes. Includes password-protected sharing for additional privacy.",
-    images: [
-      "/images/projects/kirim-satset/splash.png",
-      "/images/projects/kirim-satset/upload.png",
-      "/images/projects/kirim-satset/dark-mode.png",
-      "/images/projects/kirim-satset/qr-code.png",
-      "/images/projects/kirim-satset/download.png",
-    ],
-    technologies: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-    features: [
-      "Instant file upload and sharing",
-      "Shareable links and QR codes",
-      "Password-protected file access",
-      "Responsive user interface",
-    ],
-    liveUrl: "https://kirim-satset-app.vercel.app/",
-    githubUrl: "https://github.com/dyalamuhammad/kirim-satset-app.git",
-  },
-  {
-    id: 4,
-    title: "Run Track",
-    subtitle: "Running Activity Tracker",
-    category: "Web Application",
-    description:
-      "A running activity tracker that helps users record distance, duration, and pace, then monitor their running history and progress through a responsive dashboard.",
-    images: [
-      "/images/projects/run-track/logo.jpg",
-      "/images/projects/run-track/home.png",
-      "/images/projects/run-track/running.png",
-    ],
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
-    features: [
-      "Running activity logging",
-      "Distance, duration, and pace calculation",
-      "Activity history",
-      "Progress monitoring dashboard",
-    ],
-    liveUrl: "https://pelari-kalcer-app.vercel.app/",
-    githubUrl: "https://github.com/dyalamuhammad/pelari-kalcer-app.git",
-  },
-];
+import type { Project } from "@/lib/portfolio";
+import { mediaUrl } from "@/lib/media";
 
 function ProjectGallery({
   images,
@@ -378,7 +277,7 @@ function ProjectGallery({
   );
 }
 
-const FeaturedProject = () => {
+const FeaturedProject = ({ projects }: { projects: Project[] }) => {
   return (
     <section id="projects" className="floating-orbs py-20 md:py-28">
       <div className="container">
@@ -416,7 +315,10 @@ const FeaturedProject = () => {
         ${index !== projects.length - 1 ? "lg:pb-8 md:lg:pb-10" : ""}
       `}
             >
-              <ProjectGallery images={project.images} title={project.title} />
+              <ProjectGallery
+                images={project.images.map(mediaUrl)}
+                title={project.title}
+              />
 
               <div className="space-y-6">
                 <div>
@@ -474,7 +376,7 @@ const FeaturedProject = () => {
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
-                    href={project.liveUrl}
+                    href={project.live_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition hover:bg-primary/85"
@@ -482,7 +384,7 @@ const FeaturedProject = () => {
                     Live Demo <ArrowUpRight size={16} />
                   </a>
                   <a
-                    href={project.githubUrl}
+                    href={project.github_url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-primary transition hover:bg-muted"
