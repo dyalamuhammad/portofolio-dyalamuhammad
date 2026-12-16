@@ -6,6 +6,7 @@ import { uploadMedia } from "@/lib/upload";
 import { mediaUrl } from "@/lib/media";
 import { revalidateSite } from "../actions";
 import type { Profile } from "@/lib/portfolio";
+import ImageInput from "../image-input";
 
 const inputCls =
   "w-full rounded-lg border border-border bg-background px-3 py-2 text-sm";
@@ -96,13 +97,17 @@ export default function ProfileEditor() {
               className="size-16 rounded-full object-cover"
             />
           )}
-          <Field label="Foto profil">
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => upload("avatar_path", e.target.files?.[0])}
-            />
-          </Field>
+          <div className="space-y-1">
+            <span className="text-sm font-medium">Foto profil</span>
+            <div>
+              <ImageInput
+                aspect={1}
+                round
+                label="Ganti foto"
+                onSelect={(file) => upload("avatar_path", file)}
+              />
+            </div>
+          </div>
         </div>
 
         <Field label="Nama">
@@ -168,6 +173,7 @@ export default function ProfileEditor() {
             type="file"
             accept="application/pdf"
             onChange={(e) => upload("cv_url", e.target.files?.[0])}
+            className="text-sm file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-primary file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-primary-foreground"
           />
         </Field>
       </section>
