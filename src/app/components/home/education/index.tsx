@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { GraduationCap, BookOpen, Award } from "lucide-react";
 import Image from "next/image";
+import type { EducationItem } from "@/lib/portfolio";
 
 type EducationItem = {
   date: string;
@@ -13,25 +14,7 @@ type EducationItem = {
   thesis?: string;
 };
 
-const Education = () => {
-  const [educationData, setEducationData] = useState<EducationItem[]>([]);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await fetch("/api/page-data");
-        if (!res.ok) throw new Error("Failed to fetch");
-
-        const data = await res.json();
-        setEducationData(data?.educationData ?? []);
-      } catch (error) {
-        console.error("Error fetching education:", error);
-      }
-    };
-
-    fetchData();
-  }, []);
-
+const Education = ({ items: educationData }: { items: EducationItem[] }) => {
   return (
     <section id="education" className="floating-orbs py-20 md:py-28">
       <div className="container">

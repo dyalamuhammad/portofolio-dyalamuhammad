@@ -4,22 +4,10 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, ChevronDown } from "lucide-react";
 import Reveal from "@/app/components/ui/reveal";
+import type { ExperienceItem } from "@/lib/portfolio";
+import { mediaUrl } from "@/lib/media";
 
-type ExperienceItem = {
-  company: string;
-  role: string;
-  type?: string;
-  initials?: string;
-  icon?: string;
-  location: string;
-  startYear: string;
-  endYear: string;
-  highlight?: string;
-  bulletPoints: string[];
-};
-
-const Experience = () => {
-  const [experienceData, setExperienceData] = useState<ExperienceItem[]>([]);
+const Experience = ({ items: experienceData }: { items: ExperienceItem[] }) => {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const [timelineProgress, setTimelineProgress] = useState(0);
@@ -108,7 +96,7 @@ const Experience = () => {
                       <div className="absolute left-0 top-5 z-10 flex size-12 items-center justify-center rounded-xl border border-border bg-card text-xs font-bold text-primary shadow-sm transition-all duration-500 hover:scale-110 hover:shadow-md md:size-14">
                         {item.icon ? (
                           <Image
-                            src={item.icon}
+                            src={mediaUrl(item.icon)}
                             alt={`${item.company} logo`}
                             width={32}
                             height={32}

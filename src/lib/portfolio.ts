@@ -70,3 +70,62 @@ export async function getProjects() {
       .map((i: { image_path: string }) => i.image_path),
   })) as Project[];
 }
+
+export type ExperienceItem = {
+  company: string;
+  role: string;
+  type?: string;
+  initials?: string;
+  icon?: string;
+  location: string;
+  startYear: string;
+  endYear: string;
+  highlight?: string;
+  bulletPoints: string[];
+};
+
+export type EducationItem = {
+  date: string;
+  title: string;
+  subtitle: string;
+  location: string;
+  gpa: string;
+  thesis: string;
+};
+
+export async function getExperience(): Promise<ExperienceItem[]> {
+  const { data } = await supabase
+    .from("porto_experience")
+    .select("*")
+    .eq("is_published", true)
+    .order("sort_order");
+
+  return (data ?? []).map((e) => ({
+    company: e.company,
+    role: e.role,
+    type: e.type ?? undefined,
+    initials: e.initials ?? undefined,
+    icon: e.icon_path ?? undefined,
+    location: e.location ?? "",
+    startYear: e.start_label ?? "",
+    endYear: e.end_label ?? "",
+    highlight: e.highlight ?? undefined,
+    bulletPoints: e.bullet_points ?? [],
+  }));
+}
+
+export async function getEducation(): Promise<EducationItem[]> {
+  const { data } = await supabase
+    .from("porto_education")
+    .select("*")
+    .order("sort_order");
+
+  return (data ?? []).map((e) => ({
+    date: e.date_label ?? "",
+    title: e.title,
+    subtitle: e.subtitle ?? "",
+    location: e.location ?? "",
+    gpa: e.gpa ?? "",
+    thesis: e.thesis ?? "",
+  }));
+}
