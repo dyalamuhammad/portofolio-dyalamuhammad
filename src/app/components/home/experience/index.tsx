@@ -35,22 +35,6 @@ const Experience = ({ items: experienceData }: { items: ExperienceItem[] }) => {
     };
   }, [experienceData]);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const res = await fetch("/api/page-data");
-        if (!res.ok) throw new Error("Failed to fetch");
-
-        const data = await res.json();
-        setExperienceData(data?.experienceData ?? []);
-      } catch (error) {
-        console.error("Error fetching experience:", error);
-      }
-    };
-
-    fetchData();
-  }, []);
-
   return (
     <section
       id="experience"

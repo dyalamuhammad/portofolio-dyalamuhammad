@@ -1,18 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { GraduationCap, BookOpen, Award } from "lucide-react";
 import Image from "next/image";
 import type { EducationItem } from "@/lib/portfolio";
-
-type EducationItem = {
-  date: string;
-  title: string;
-  subtitle: string;
-  location?: string;
-  gpa?: string;
-  thesis?: string;
-};
 
 const Education = ({ items: educationData }: { items: EducationItem[] }) => {
   return (
