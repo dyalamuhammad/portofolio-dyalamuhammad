@@ -2,7 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Github,
+  X,
+} from "lucide-react";
 import { createPortal } from "react-dom";
 import type { Project } from "@/lib/portfolio";
 import { mediaUrl } from "@/lib/media";
@@ -277,6 +284,85 @@ function ProjectGallery({
   );
 }
 
+function KeyFeatures({ features }: { features: string[] }) {
+  const [expanded, setExpanded] = useState(false);
+  const limit = 3;
+  const visible = expanded ? features : features.slice(0, limit);
+
+  return (
+    <div>
+      <h4 className="mb-3 text-sm font-semibold">Key Features</h4>
+      <ul className="space-y-2">
+        {visible.map((feature) => (
+          <li
+            key={feature}
+            className="flex items-start gap-2 text-sm text-secondary"
+          >
+            <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
+            {feature}
+          </li>
+        ))}
+      </ul>
+
+      {features.length > limit && (
+        <button
+          type="button"
+          onClick={() => setExpanded(!expanded)}
+          className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-primary transition hover:opacity-70"
+        >
+          {expanded ? "Show less" : `Show ${features.length - limit} more`}
+          <ChevronDown
+            size={16}
+            className={`transition-transform ${expanded ? "rotate-180" : ""}`}
+          />
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Description({ text }: { text: string }) {
+  const [expanded, setExpanded] = useState(false);
+  const [clamped, setClamped] = useState(false);
+  const ref = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || expanded) return;
+    const check = () => setClamped(el.scrollHeight > el.clientHeight + 1);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, [text, expanded]);
+
+  return (
+    <div className="mt-4">
+      <p
+        ref={ref}
+        className={`text-sm leading-relaxed text-secondary md:text-base ${
+          expanded ? "" : "line-clamp-3"
+        }`}
+      >
+        {text}
+      </p>
+
+      {(clamped || expanded) && (
+        <button
+          type="button"
+          onClick={() => setExpanded(!expanded)}
+          className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-primary transition hover:opacity-70"
+        >
+          {expanded ? "Show less" : "Read more"}
+          <ChevronDown
+            size={16}
+            className={`transition-transform ${expanded ? "rotate-180" : ""}`}
+          />
+        </button>
+      )}
+    </div>
+  );
+}
+
 const FeaturedProject = ({ projects }: { projects: Project[] }) => {
   return (
     <section id="projects" className="floating-orbs py-20 md:py-28">
@@ -299,8 +385,8 @@ const FeaturedProject = ({ projects }: { projects: Project[] }) => {
               key={project.id}
               className={`
         grid items-center gap-8
-        rounded-3xl border border-border/70
-        bg-white/50 p-5
+        rounded-3xl border border-border
+        bg-card p-5
         shadow-sm backdrop-blur-xl
         dark:bg-white/[0.035]
         dark:shadow-none
@@ -308,9 +394,8 @@ const FeaturedProject = ({ projects }: { projects: Project[] }) => {
         lg:grid-cols-[1.35fr_0.85fr]
         lg:gap-16
         lg:border-0 lg:border-t
-        lg:border-border/70
-        lg:bg-transparent
-        lg:shadow-none lg:backdrop-blur-none
+        lg:bg-card
+      lg:backdrop-blur-none
         ${index !== 0 ? "lg:pt-8 md:lg:pt-10" : ""}
         ${index !== projects.length - 1 ? "lg:pb-8 md:lg:pb-10" : ""}
       `}
@@ -340,9 +425,7 @@ const FeaturedProject = ({ projects }: { projects: Project[] }) => {
                     {project.subtitle}
                   </p>
 
-                  <p className="mt-4 text-sm leading-relaxed text-secondary md:text-base">
-                    {project.description}
-                  </p>
+                  <Description text={project.description} />
                 </div>
 
                 <div>
@@ -360,18 +443,7 @@ const FeaturedProject = ({ projects }: { projects: Project[] }) => {
                 </div>
 
                 <div>
-                  <h4 className="mb-3 text-sm font-semibold">Key Features</h4>
-                  <ul className="space-y-2">
-                    {project.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-start gap-2 text-sm text-secondary"
-                      >
-                        <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
+                  <KeyFeatures features={project.features} />
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3 pt-2">

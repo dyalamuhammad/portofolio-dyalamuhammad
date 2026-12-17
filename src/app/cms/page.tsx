@@ -24,6 +24,20 @@ export default function CmsHome() {
         <h2 className="font-semibold">Projects</h2>
         <p className="mt-1 text-sm text-secondary">Featured Projects</p>
       </Link>
+      <Link
+        href="/cms/experience"
+        className="rounded-2xl border border-border bg-card p-5 hover:bg-muted"
+      >
+        <h2 className="font-semibold">Experience</h2>
+        <p className="mt-1 text-sm text-secondary">Riwayat pekerjaan</p>
+      </Link>
+      <Link
+        href="/cms/education"
+        className="rounded-2xl border border-border bg-card p-5 hover:bg-muted"
+      >
+        <h2 className="font-semibold">Education</h2>
+        <p className="mt-1 text-sm text-secondary">Riwayat pendidikan</p>
+      </Link>
     </div>
   );
 }
