@@ -114,7 +114,7 @@ const HeroSection = ({ profile }: { profile: Profile }) => {
 
         {/* Actions */}
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <MagneticButton href={`mediaUrl(profile.cv_url)`} primary>
+          <MagneticButton href={mediaUrl(profile.cv_url)} primary>
             <ArrowDownToLine size={16} />
             Download CV
           </MagneticButton>
