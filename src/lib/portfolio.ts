@@ -34,6 +34,7 @@ export type Project = {
   live_url: string;
   github_url: string;
   images: string[];
+  segment: "digital" | "business";
 };
 
 export async function getProfile() {

@@ -13,6 +13,7 @@ import {
 import { createPortal } from "react-dom";
 import type { Project } from "@/lib/portfolio";
 import { mediaUrl } from "@/lib/media";
+import { SEGMENTS } from "@/lib/segments";
 
 function ProjectGallery({
   images,
@@ -363,7 +364,99 @@ function Description({ text }: { text: string }) {
   );
 }
 
+function SegmentTabs({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (key: string) => void;
+}) {
+  const count = SEGMENTS.length;
+  const idx = Math.max(
+    0,
+    SEGMENTS.findIndex((s) => s.key === value),
+  );
+  const shift = { transform: `translateY(-${(idx * 100) / count}%)` };
+
+  return (
+    <>
+      {/* Desktop */}
+      <div className="hidden grid-cols-2 gap-6 border-b border-border sm:grid">
+        {SEGMENTS.map((s) => (
+          <button
+            key={s.key}
+            type="button"
+            onClick={() => onChange(s.key)}
+            className={`-mb-px border-b-[3px] pb-[18px] text-left transition ${
+              value === s.key
+                ? "border-primary opacity-100"
+                : "border-transparent opacity-45 hover:opacity-80"
+            }`}
+          >
+            <strong className="block text-3xl font-semibold tracking-tight">
+              {s.title}
+            </strong>
+            <span className="mt-1 block text-sm text-secondary">{s.desc}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Mobile: odometer */}
+      <button
+        type="button"
+        aria-label="Ganti kategori project"
+        onClick={() => onChange(SEGMENTS[(idx + 1) % count].key)}
+        className="flex w-full items-stretch gap-4 border-b border-border pb-4 text-left sm:hidden"
+      >
+        <span className="block min-w-0 flex-1">
+          <span className="block h-[1.2em] overflow-hidden text-[28px] font-semibold leading-[1.2em] tracking-tight">
+            <span
+              className="block transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]"
+              style={shift}
+            >
+              {SEGMENTS.map((s) => (
+                <span key={s.key} className="block h-[1.2em] whitespace-nowrap">
+                  {s.title}
+                </span>
+              ))}
+            </span>
+          </span>
+
+          <span className="mt-1.5 block h-[2.7em] overflow-hidden text-sm leading-[1.35em] text-secondary">
+            <span
+              className="block transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]"
+              style={shift}
+            >
+              {SEGMENTS.map((s) => (
+                <span key={s.key} className="block h-[2.7em]">
+                  {s.desc}
+                </span>
+              ))}
+            </span>
+          </span>
+        </span>
+
+        <span className="flex flex-col justify-center gap-2" aria-hidden>
+          {SEGMENTS.map((s, i) => (
+            <span
+              key={s.key}
+              className={`w-1.5 rounded-full transition-all duration-300 ${
+                i === idx ? "h-[18px] bg-primary" : "h-1.5 bg-border"
+              }`}
+            />
+          ))}
+        </span>
+      </button>
+    </>
+  );
+}
+
 const FeaturedProject = ({ projects }: { projects: Project[] }) => {
+  const [segment, setSegment] = useState<string>(
+    SEGMENTS.find((s) => projects.some((p) => p.segment === s.key))?.key ??
+      SEGMENTS[0].key,
+  );
+  const visibleProjects = projects.filter((p) => p.segment === segment);
   return (
     <section id="projects" className="floating-orbs py-20 md:py-28">
       <div className="container">
@@ -379,8 +472,18 @@ const FeaturedProject = ({ projects }: { projects: Project[] }) => {
           </p>
         </div>
 
+        <div className="mb-10">
+          <SegmentTabs value={segment} onChange={setSegment} />
+        </div>
+
+        {visibleProjects.length === 0 && (
+          <p className="text-sm text-secondary">
+            Belum ada project di kategori ini.
+          </p>
+        )}
+
         <div className="space-y-10">
-          {projects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <article
               key={project.id}
               className={`
@@ -397,7 +500,7 @@ const FeaturedProject = ({ projects }: { projects: Project[] }) => {
         lg:bg-card
       lg:backdrop-blur-none
         ${index !== 0 ? "lg:pt-8 md:lg:pt-10" : ""}
-        ${index !== projects.length - 1 ? "lg:pb-8 md:lg:pb-10" : ""}
+        ${index !== visibleProjects.length - 1 ? "lg:pb-8 md:lg:pb-10" : ""}
       `}
             >
               <ProjectGallery

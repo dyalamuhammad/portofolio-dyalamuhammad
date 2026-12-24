@@ -8,6 +8,7 @@ import { uploadMedia } from "@/lib/upload";
 import { mediaUrl } from "@/lib/media";
 import { revalidateSite } from "../../actions";
 import ImageInput from "../../image-input";
+import { SEGMENTS } from "@/lib/segments";
 
 type Img = { id: number; image_path: string; sort_order: number };
 
@@ -21,6 +22,7 @@ type Form = {
   live_url: string;
   github_url: string;
   is_published: boolean;
+  segment: string;
 };
 
 const inputCls =
@@ -76,6 +78,7 @@ export default function ProjectEditor() {
           live_url: data.live_url ?? "",
           github_url: data.github_url ?? "",
           is_published: data.is_published,
+          segment: data.segment ?? "digital",
         });
       }
       await loadImages();
@@ -111,6 +114,7 @@ export default function ProjectEditor() {
         live_url: form.live_url,
         github_url: form.github_url,
         is_published: form.is_published,
+        segment: form.segment,
       })
       .eq("id", id);
 
@@ -269,6 +273,19 @@ export default function ProjectEditor() {
             value={form.subtitle}
             onChange={(e) => set("subtitle", e.target.value)}
           />
+        </Field>
+        <Field label="Grup di website">
+          <select
+            className={inputCls}
+            value={form.segment}
+            onChange={(e) => set("segment", e.target.value)}
+          >
+            {SEGMENTS.map((s) => (
+              <option key={s.key} value={s.key}>
+                {s.title}
+              </option>
+            ))}
+          </select>
         </Field>
         <Field label="Kategori">
           <input
