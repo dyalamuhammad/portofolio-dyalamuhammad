@@ -83,6 +83,8 @@ export default function ProjectEditor() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const [selected, setSelected] = useState<number[]>([]);
+
   if (!form) return <p>Memuat...</p>;
 
   const set = <K extends keyof Form>(key: K, value: Form[K]) =>
@@ -182,6 +184,60 @@ export default function ProjectEditor() {
     });
   };
 
+  const addMany = (files: FileList | null) => {
+    if (!files?.length) return;
+    runImage(async () => {
+      const start = images.length
+        ? Math.max(...images.map((i) => i.sort_order)) + 1
+        : 0;
+
+      const paths: string[] = [];
+      for (const file of Array.from(files)) {
+        paths.push(await uploadMedia(file, "projects"));
+      }
+
+      const { error } = await supabase.from("porto_project_images").insert(
+        paths.map((image_path, k) => ({
+          project_id: Number(id),
+          image_path,
+          sort_order: start + k,
+        })),
+      );
+      if (error) throw error;
+    });
+  };
+
+  const toggleSelect = (imgId: number) =>
+    setSelected((s) =>
+      s.includes(imgId) ? s.filter((x) => x !== imgId) : [...s, imgId],
+    );
+
+  const toggleAll = () =>
+    setSelected(
+      selected.length === images.length ? [] : images.map((i) => i.id),
+    );
+
+  const removeSelected = () => {
+    if (!selected.length) return;
+    if (!confirm(`Hapus ${selected.length} gambar?`)) return;
+
+    const paths = images
+      .filter((i) => selected.includes(i.id))
+      .map((i) => i.image_path)
+      .filter((p) => !p.startsWith("/") && !p.startsWith("http"));
+
+    runImage(async () => {
+      const { error } = await supabase
+        .from("porto_project_images")
+        .delete()
+        .in("id", selected);
+      if (error) throw error;
+      if (paths.length)
+        await supabase.storage.from("porto-media").remove(paths);
+      setSelected([]);
+    });
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between gap-4">
@@ -278,13 +334,44 @@ export default function ProjectEditor() {
       </section>
 
       <section className="space-y-4 rounded-2xl border border-border bg-card p-5">
-        <div className="flex items-center justify-between">
-          <h2 className="font-semibold">Gambar (rasio 16:9)</h2>
-          <ImageInput
-            aspect={16 / 9}
-            label="+ Tambah gambar"
-            onSelect={addImage}
-          />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-semibold">Gambar</h2>
+          <div className="flex flex-wrap items-center gap-2">
+            {images.length > 0 && (
+              <button
+                type="button"
+                onClick={toggleAll}
+                className="rounded-lg border border-border px-3 py-1.5 text-sm hover:bg-muted"
+              >
+                {selected.length === images.length
+                  ? "Batal pilih"
+                  : "Pilih semua"}
+              </button>
+            )}
+            {selected.length > 0 && (
+              <button
+                type="button"
+                onClick={removeSelected}
+                className="rounded-lg border border-border px-3 py-1.5 text-sm text-red-500 hover:bg-muted"
+              >
+                Hapus terpilih ({selected.length})
+              </button>
+            )}
+            <label className="cursor-pointer rounded-lg border border-border px-3 py-1.5 text-sm hover:bg-muted">
+              Upload banyak
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={(e) => {
+                  addMany(e.target.files);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+            <ImageInput choosable label="+ Tambah gambar" onSelect={addImage} />
+          </div>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
@@ -300,7 +387,14 @@ export default function ProjectEditor() {
                 className="aspect-video w-full rounded-lg bg-muted object-contain"
               />
               <div className="flex items-center gap-2">
-                <span className="text-xs text-secondary">#{i + 1}</span>
+                <label className="flex items-center gap-2 text-xs text-secondary">
+                  <input
+                    type="checkbox"
+                    checked={selected.includes(img.id)}
+                    onChange={() => toggleSelect(img.id)}
+                  />
+                  #{i + 1}
+                </label>
                 <div className="ml-auto flex gap-2">
                   <button
                     onClick={() => moveImage(i, -1)}

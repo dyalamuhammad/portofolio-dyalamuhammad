@@ -3,6 +3,13 @@
 import { useRef, useState } from "react";
 import Cropper, { type Area } from "react-easy-crop";
 
+const PRESETS = [
+  { label: "16:9", value: 16 / 9 },
+  { label: "9:16 Mobile", value: 9 / 16 },
+  { label: "4:3", value: 4 / 3 },
+  { label: "1:1", value: 1 },
+];
+
 async function cropToFile(src: string, area: Area, name: string) {
   const img = new Image();
   img.src = src;
@@ -42,16 +49,20 @@ export default function ImageInput({
   onSelect,
   aspect = 1,
   round = false,
+  choosable = false,
   label = "Pilih foto",
 }: {
   onSelect: (file: File) => void;
   aspect?: number;
   round?: boolean;
+  choosable?: boolean;
   label?: string;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [src, setSrc] = useState<string | null>(null);
   const [fileName, setFileName] = useState("image");
+  const [natural, setNatural] = useState(1);
+  const [ratio, setRatio] = useState(aspect);
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [area, setArea] = useState<Area | null>(null);
@@ -76,6 +87,8 @@ export default function ImageInput({
     }
   };
 
+  const options = [...PRESETS, { label: "Asli", value: natural }];
+
   return (
     <>
       <input
@@ -86,8 +99,15 @@ export default function ImageInput({
         onChange={(e) => {
           const file = e.target.files?.[0];
           if (!file) return;
-          setFileName(file.name);
-          setSrc(URL.createObjectURL(file));
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            setNatural(img.naturalWidth / img.naturalHeight);
+            setRatio(choosable ? 16 / 9 : aspect);
+            setFileName(file.name);
+            setSrc(url);
+          };
+          img.src = url;
         }}
       />
       <button
@@ -103,12 +123,35 @@ export default function ImageInput({
           <div className="w-full max-w-md space-y-4 rounded-2xl bg-card p-5">
             <h3 className="font-semibold">Atur gambar</h3>
 
-            <div className="relative h-72 overflow-hidden rounded-xl bg-black">
+            {choosable && (
+              <div className="flex flex-wrap gap-2">
+                {options.map((o) => (
+                  <button
+                    key={o.label}
+                    type="button"
+                    onClick={() => {
+                      setRatio(o.value);
+                      setZoom(1);
+                      setCrop({ x: 0, y: 0 });
+                    }}
+                    className={`rounded-full border px-3 py-1 text-xs font-medium ${
+                      Math.abs(ratio - o.value) < 0.001
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border hover:bg-muted"
+                    }`}
+                  >
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="relative h-80 overflow-hidden rounded-xl bg-black">
               <Cropper
                 image={src}
                 crop={crop}
                 zoom={zoom}
-                aspect={aspect}
+                aspect={ratio}
                 cropShape={round ? "round" : "rect"}
                 onCropChange={setCrop}
                 onZoomChange={setZoom}
