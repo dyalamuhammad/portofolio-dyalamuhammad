@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { uploadMedia } from "@/lib/upload";
 import { mediaUrl } from "@/lib/media";
 import { revalidateSite } from "../../actions";
-import ImageInput from "../../image-input";
+import ImageInput, { CropModal } from "../../image-input";
 import { SEGMENTS } from "@/lib/segments";
 
 type Img = { id: number; image_path: string; sort_order: number };
@@ -87,6 +87,10 @@ export default function ProjectEditor() {
   }, []);
 
   const [selected, setSelected] = useState<number[]>([]);
+
+  const [editing, setEditing] = useState<{ img: Img; src: string } | null>(
+    null,
+  );
 
   if (!form) return <p>Memuat...</p>;
 
@@ -239,6 +243,45 @@ export default function ProjectEditor() {
       if (paths.length)
         await supabase.storage.from("porto-media").remove(paths);
       setSelected([]);
+    });
+  };
+
+  const startEdit = async (img: Img) => {
+    setMsg("Memuat gambar...");
+    try {
+      const res = await fetch(mediaUrl(img.image_path), { cache: "no-store" });
+      if (!res.ok) throw new Error();
+      const src = URL.createObjectURL(await res.blob());
+      setEditing({ img, src });
+      setMsg("");
+    } catch {
+      setMsg("Gagal memuat gambar.");
+    }
+  };
+
+  const closeEdit = () => {
+    if (editing) URL.revokeObjectURL(editing.src);
+    setEditing(null);
+  };
+
+  const applyEdit = (file: File) => {
+    if (!editing) return;
+    const { img } = editing;
+    closeEdit();
+    runImage(async () => {
+      const image_path = await uploadMedia(file, "projects");
+      const { error } = await supabase
+        .from("porto_project_images")
+        .update({ image_path })
+        .eq("id", img.id);
+      if (error) throw error;
+      // hapus file lama di Storage (gambar lokal /images/... dilewati)
+      if (
+        !img.image_path.startsWith("/") &&
+        !img.image_path.startsWith("http")
+      ) {
+        await supabase.storage.from("porto-media").remove([img.image_path]);
+      }
     });
   };
 
@@ -414,6 +457,12 @@ export default function ProjectEditor() {
                 </label>
                 <div className="ml-auto flex gap-2">
                   <button
+                    onClick={() => startEdit(img)}
+                    className="rounded-lg border border-border px-3 py-1 text-sm hover:bg-muted"
+                  >
+                    Edit
+                  </button>
+                  <button
                     onClick={() => moveImage(i, -1)}
                     disabled={i === 0}
                     className="rounded-lg border border-border px-2.5 py-1 text-sm hover:bg-muted disabled:opacity-30"
@@ -439,6 +488,16 @@ export default function ProjectEditor() {
           ))}
         </div>
       </section>
+      {editing && (
+        <CropModal
+          src={editing.src}
+          fileName={editing.img.image_path.split("/").pop() ?? "image"}
+          choosable
+          startNatural
+          onCancel={closeEdit}
+          onApply={applyEdit}
+        />
+      )}
     </div>
   );
 }

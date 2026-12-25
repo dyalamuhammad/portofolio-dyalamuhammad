@@ -549,24 +549,30 @@ const FeaturedProject = ({ projects }: { projects: Project[] }) => {
                   <KeyFeatures features={project.features} />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <a
-                    href={project.live_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition hover:bg-primary/85"
-                  >
-                    Live Demo <ArrowUpRight size={16} />
-                  </a>
-                  <a
-                    href={project.github_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-primary transition hover:bg-muted"
-                  >
-                    <Github size={16} /> GitHub
-                  </a>
-                </div>
+                {(project.live_url?.trim() || project.github_url?.trim()) && (
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    {project.live_url?.trim() && (
+                      <a
+                        href={project.live_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition hover:bg-primary/85"
+                      >
+                        Live Demo <ArrowUpRight size={16} />
+                      </a>
+                    )}
+                    {project.github_url?.trim() && (
+                      <a
+                        href={project.github_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-primary transition hover:bg-muted"
+                      >
+                        <Github size={16} /> GitHub
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </article>
           ))}
