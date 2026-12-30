@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: "Dyala Muhammad Panahpertama | Full Stack Web Developer",
     description:
       "Full Stack Web Developer building scalable and user-focused web applications.",
-    url: "https://portofolio-netxjs.vercel.app/",
+    url: "https://dyalamuhammad.vercel.app/",
     siteName: "Dyala Portfolio",
     images: [
       {

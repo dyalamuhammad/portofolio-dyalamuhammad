@@ -1,16 +1,26 @@
-import Link from "next/link";
-import LogoutButton from "./logout-button";
+import { createClient } from "@/lib/supabase/server";
+import { mediaUrl } from "@/lib/media";
+import CmsShell from "./cms-shell";
 
-export default function CmsLayout({ children }: { children: React.ReactNode }) {
+export default async function CmsLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("porto_profile")
+    .select("full_name, role_label, avatar_path")
+    .eq("id", 1)
+    .single();
+
   return (
-    <div className="min-h-screen">
-      <header className="flex items-center justify-between border-b border-border px-6 py-4">
-        <Link href="/cms" className="font-semibold">
-          Portfolio CMS
-        </Link>
-        <LogoutButton />
-      </header>
-      <div className="mx-auto max-w-5xl p-6">{children}</div>
-    </div>
+    <CmsShell
+      name={data?.full_name ?? "Admin"}
+      role={data?.role_label ?? ""}
+      avatar={mediaUrl(data?.avatar_path)}
+    >
+      {children}
+    </CmsShell>
   );
 }
