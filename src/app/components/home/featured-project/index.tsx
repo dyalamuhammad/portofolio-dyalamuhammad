@@ -110,6 +110,8 @@ function ProjectGallery({
                 className="absolute inset-0 cursor-zoom-in"
                 onClick={() => setLightboxOpen(true)}
                 onMouseMove={handleMouseMove}
+                data-track="gallery"
+                data-label={title}
               >
                 <Image
                   src={image}
@@ -554,6 +556,8 @@ const FeaturedProject = ({ projects }: { projects: Project[] }) => {
                     {project.live_url?.trim() && (
                       <a
                         href={project.live_url}
+                        data-track="live_demo"
+                        data-label={project.title}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition hover:bg-primary/85"
@@ -564,6 +568,8 @@ const FeaturedProject = ({ projects }: { projects: Project[] }) => {
                     {project.github_url?.trim() && (
                       <a
                         href={project.github_url}
+                        data-track="project_github"
+                        data-label={project.title}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium text-primary transition hover:bg-muted"
