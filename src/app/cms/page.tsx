@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Briefcase, Code2, FolderOpen, GraduationCap } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import RecentActivity from "./recent-activity";
 
 export default async function CmsHome() {
   const supabase = await createClient();
@@ -75,6 +76,7 @@ export default async function CmsHome() {
           </Link>
         ))}
       </div>
+      <RecentActivity />
     </div>
   );
 }
