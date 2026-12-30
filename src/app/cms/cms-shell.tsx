@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
+  BarChart3,
   Briefcase,
   Code2,
   ExternalLink,
@@ -29,6 +30,7 @@ const MENU = [
   { href: "/cms/projects", label: "Projects", icon: FolderOpen },
   { href: "/cms/experience", label: "Experience", icon: Briefcase },
   { href: "/cms/education", label: "Education", icon: GraduationCap },
+  { href: "/cms/analytics", label: "Analytics", icon: BarChart3 },
 ];
 
 const SITE_URL = "https://dyalamuhammad.vercel.app";

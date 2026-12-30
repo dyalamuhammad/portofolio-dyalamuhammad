@@ -1,17 +1,16 @@
 import Link from "next/link";
-import { Briefcase, Code2, FolderOpen, GraduationCap } from "lucide-react";
+import { Briefcase, Download, FolderOpen, Users } from "lucide-react";
+import { getAnalytics } from "@/lib/analytics";
+import VisitorChart from "./visitor-chart";
 import { createClient } from "@/lib/supabase/server";
 import RecentActivity from "./recent-activity";
 
 export default async function CmsHome() {
   const supabase = await createClient();
-  const countOnly = { count: "exact", head: true } as const;
-
-  const [projects, experience, tech, education] = await Promise.all([
+  const [projects, experience, analytics] = await Promise.all([
     supabase.from("porto_projects").select("is_published"),
     supabase.from("porto_experience").select("is_published"),
-    supabase.from("porto_tech_stack").select("*", countOnly),
-    supabase.from("porto_education").select("*", countOnly),
+    getAnalytics(30),
   ]);
 
   const publishInfo = (rows: { is_published: boolean }[] | null) => {
@@ -21,6 +20,20 @@ export default async function CmsHome() {
   };
 
   const stats = [
+    {
+      href: "/cms/analytics",
+      label: "Pengunjung",
+      icon: Users,
+      value: analytics?.visitors,
+      info: "30 hari terakhir",
+    },
+    {
+      href: "/cms/analytics",
+      label: "Klik CV",
+      icon: Download,
+      value: analytics ? (analytics.clicks.cv ?? 0) : null,
+      info: "30 hari terakhir",
+    },
     {
       href: "/cms/projects",
       label: "Projects",
@@ -34,20 +47,6 @@ export default async function CmsHome() {
       icon: Briefcase,
       value: experience.data?.length,
       info: publishInfo(experience.data),
-    },
-    {
-      href: "/cms/tech-stack",
-      label: "Tech Stack",
-      icon: Code2,
-      value: tech.count,
-      info: "Teknologi di About Me",
-    },
-    {
-      href: "/cms/education",
-      label: "Education",
-      icon: GraduationCap,
-      value: education.count,
-      info: "Riwayat pendidikan",
     },
   ];
 
@@ -76,6 +75,7 @@ export default async function CmsHome() {
           </Link>
         ))}
       </div>
+      {analytics && <VisitorChart data={analytics.daily} />}
       <RecentActivity />
     </div>
   );
